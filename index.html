@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>THE DRINKS HOUSE</title>
 <meta name="claude:search" content="Премиальный интернет-магазин напитков THE DRINKS HOUSE с доставкой по Дубаю: каталог вин, шампанского, виски и коньяка с историей каждого бренда, корзина и заказ через WhatsApp. Глубокий бордовый, белый и латунь, крупная антиква и тонкие линии. Похоже на бутик-винотеку или сайт дорогого алкомаркета.">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -529,8 +530,30 @@ function check(){
   m.className="msg";m.textContent="";return true;
 }
 $("order").addEventListener("submit",e=>e.preventDefault());
+// Telegram Mini App: если сайт открыт из бота, заказ уходит прямо в бота
+const TG=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp:null;
+let API="";try{API=new URLSearchParams(location.search).get("api")||""}catch(e){}
+if(TG){
+  try{TG.ready();TG.expand();TG.setHeaderColor("#0c0507");TG.setBackgroundColor("#0c0507")}catch(e){}
+  const u=TG.initDataUnsafe&&TG.initDataUnsafe.user;if(u&&!$("fName").value)$("fName").value=[u.first_name,u.last_name].filter(Boolean).join(" ");
+  if(API){$("send").textContent="Оформить заказ";$("copy").hidden=true}
+}
+async function sendToBot(){
+  const b=$("send");b.disabled=true;b.textContent="Отправляем…";
+  try{
+    const items=Object.entries(cart).map(([k,n])=>({name:byId[k].house+" "+byId[k].name+(byId[k].meta?" ("+byId[k].meta+")":""),qty:n,price:byId[k].price}));
+    const r=await fetch(API.replace(/\/$/,"")+"/order",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({initData:TG.initData,items,name:$("fName").value,phone:$("fPhone").value,address:$("fAddr").value,pay:$("fPay").value,note:$("fNote").value})});
+    const d=await r.json();
+    if(!d.ok)throw new Error(d.error||"Ошибка");
+    cart={};all();$("msg").className="msg";$("msg").textContent=`Заказ №${d.id} принят! Подтверждение пришло в чат с ботом.`;
+    try{TG.HapticFeedback.notificationOccurred("success")}catch(e){}
+    setTimeout(()=>{try{TG.close()}catch(e){}},2200);
+  }catch(e){$("msg").className="msg err";$("msg").textContent="Не удалось отправить: "+e.message+". Попробуйте ещё раз."}
+  b.disabled=false;b.textContent="Оформить заказ";
+}
 $("send").onclick=()=>{
   if(!check())return;
+  if(TG&&API)return sendToBot();
   if(!WHATSAPP){$("msg").className="msg err";$("msg").textContent="Номер WhatsApp магазина ещё не указан. Пока можно скопировать текст заказа.";return}
   const a=document.createElement("a");a.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(orderText())}`;a.target="_blank";a.rel="noopener";document.body.append(a);a.click();a.remove();
   $("msg").textContent="Откроется WhatsApp с готовым сообщением. Заказ уйдёт, когда вы нажмёте «Отправить» там.";
