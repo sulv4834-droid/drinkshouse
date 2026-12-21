@@ -4,137 +4,172 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>THE DRINKS HOUSE</title>
-<meta name="claude:search" content="Интернет-магазин напитков THE DRINKS HOUSE с доставкой по Дубаю: каталог по категориям, поиск, корзина и оформление заказа через WhatsApp. Тёмно-бордовый фон, светлый шрифт, салатовые акценты и нарисованные бутылки. Похоже на сайт алкомаркета или витрину доставки напитков.">
+<meta name="claude:search" content="Премиальный интернет-магазин напитков THE DRINKS HOUSE с доставкой по Дубаю: каталог вин, шампанского, виски и коньяка с историей каждого бренда, корзина и заказ через WhatsApp. Глубокий бордовый, белый и латунь, крупная антиква и тонкие линии. Похоже на бутик-винотеку или сайт дорогого алкомаркета.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbf3f4,#240812);--band:light-dark(#3a0d1c,#3a0d1c);--card:light-dark(#fff,#33101d);--ink:light-dark(#2a0a15,#fbeef1);--soft:light-dark(#7a5560,#d9b3bd);--line:light-dark(#ecd6db,#4d1c2c);--acc:#c8ff4d;--accInk:#1c2a00;--wine:#8e1b3a}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0a0b);--paper:light-dark(#f5f2f1,#171112);--ink:light-dark(#1a1214,#f6efef);--soft:light-dark(#6f6366,#b5a7aa);--line:light-dark(#e6dfdf,#2c2224);--wine:#5c0a20;--wine2:#7d1430;--brass:#b39062;--on:#f7ecee}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;margin:0}
-h2{font-size:clamp(32px,5vw,46px)}
-.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0}
+h2{font-size:clamp(36px,5.4vw,52px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 button,input,select,textarea{font:inherit;font-size:16px}
-button{cursor:pointer;min-height:44px;border-radius:12px;border:0}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.btn{background:var(--acc);color:var(--accInk);font-weight:700;padding:0 20px}
-.ghost{background:transparent;color:inherit;border:1.5px solid currentColor;padding:0 18px}
-.scroll{overflow-x:auto}
+button{cursor:pointer;min-height:46px;border-radius:0;border:0;letter-spacing:.02em}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.btn{background:var(--brass);color:#1a1214;font-weight:600;padding:0 26px}
+.btn.dark{background:var(--wine);color:var(--on)}
+.ghost{background:transparent;color:inherit;border:1px solid currentColor;padding:0 24px}
+.scroll{overflow-x:auto;scrollbar-width:none}
+.lead{color:var(--soft);font-size:17px;max-width:36em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-header{position:sticky;top:0;z-index:20;background:var(--band);color:#fbeef1}
-header .wrap{display:flex;align-items:center;gap:14px;height:68px}
-.logo{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:24px;letter-spacing:.5px;color:#fff;text-decoration:none;white-space:nowrap}
-.logo b{color:var(--acc)}
-header nav{display:flex;gap:18px;margin-left:auto}
-header nav a{color:#f3d6dd;text-decoration:none;font-weight:500}
+header{position:sticky;top:0;z-index:20;background:var(--wine);color:var(--on);border-bottom:1px solid #ffffff1a}
+header .wrap{display:flex;align-items:center;gap:22px;height:70px}
+.logo{font-family:"Cormorant Garamond",serif;font-size:25px;font-weight:600;letter-spacing:.14em;text-decoration:none;white-space:nowrap;color:#fff}
+.logo i{color:var(--brass);font-style:normal}
+header nav{display:flex;gap:26px;margin-left:auto}
+header nav a{text-decoration:none;font-size:15px;color:#ead3d8}
 header nav a:hover{color:#fff}
-.cartBtn{background:var(--acc);color:var(--accInk);font-weight:700;padding:0 16px;display:flex;align-items:center;gap:8px;white-space:nowrap}
-.cartBtn span{background:var(--accInk);color:var(--acc);border-radius:99px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 6px}
-@media(max-width:760px){header nav{display:none}.cartBtn{margin-left:auto}}
+.cartBtn{background:transparent;color:#fff;border:1px solid #ffffff55;padding:0 16px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.cartBtn span{background:var(--brass);color:#1a1214;border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;font-weight:700;padding:0 6px}
+@media(max-width:820px){header nav{display:none}.cartBtn{margin-left:auto}.logo{font-size:18px;letter-spacing:.08em}.cartBtn{padding:0 10px}}
 </style>
 <header>
   <div class="wrap">
-    <a class="logo" href="#top">THE <b>DRINKS</b> HOUSE</a>
-    <nav><a href="#catalog">Каталог</a><a href="#delivery">Доставка</a><a href="#how">Как заказать</a><a href="#contacts">Контакты</a></nav>
+    <a class="logo" href="#top">THE DRINKS <i>HOUSE</i></a>
+    <nav><a href="#catalog">Каталог</a><a href="#house">О доме</a><a href="#delivery">Доставка</a><a href="#contacts">Контакты</a></nav>
     <button class="cartBtn" id="openCart" aria-label="Открыть корзину">Корзина <span id="cartCount">0</span></button>
   </div>
 </header>
 
 <style>
-.hero{background:var(--band);color:#fbeef1;padding:34px 0 0;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:end}
-.hero h1{font-size:clamp(46px,8vw,92px);color:#fff}
-.hero p{font-size:18px;color:#f0cdd6;max-width:30em;margin:18px 0 24px}
-.hero .acts{display:flex;gap:12px;flex-wrap:wrap;padding-bottom:40px}
-.hero .ghost{color:#fff}
-.shelf{position:relative;height:clamp(260px,38vw,430px)}
-.shelf svg{width:100%;height:100%;display:block}
-.facts{background:var(--acc);color:var(--accInk)}
-.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-top:16px;padding-bottom:16px;font-weight:600}
-.facts b{display:block;font-family:"Big Shoulders Display",sans-serif;font-size:26px;line-height:1.1}
-@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .acts{padding-bottom:8px}.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hero{background:radial-gradient(120% 90% at 75% 40%,#8a1a38 0%,#5c0a20 45%,#2c0510 100%);color:var(--on);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:center;min-height:min(78vh,640px)}
+.hero small{display:block;color:var(--brass);font-size:15px;margin-bottom:18px}
+.hero h1{font-size:clamp(50px,8.4vw,98px);color:#fff}
+.hero h1 em{color:var(--brass)}
+.hero p{font-size:18px;color:#e9cdd4;max-width:28em;margin:22px 0 30px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.hero .ghost{color:#fff;border-color:#ffffff66}
+.stage{height:clamp(320px,46vw,560px)}
+.stage svg{width:100%;height:100%;display:block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:44px}.stage{height:330px;margin-top:-10px}}
 </style>
 <section class="hero" id="top">
   <div class="wrap">
     <div>
-      <h1>Напитки к столу, вечеринке и подарку</h1>
-      <p>Вино, шампанское, виски, коньяк и пиво с доставкой по Дубаю. Соберите корзину и отправьте заказ в WhatsApp в пару нажатий.</p>
-      <div class="acts"><a href="#catalog"><button class="btn">Открыть каталог</button></a><a href="#how"><button class="ghost">Как заказать</button></a></div>
+      <small>Винный дом с доставкой по Дубаю</small>
+      <h1>Великие напитки <em>с историей</em></h1>
+      <p>Шампанское, вина, коньяки и виски от домов, которым больше века. Привезём к ужину, празднику или в подарок.</p>
+      <div class="acts"><a href="#catalog"><button class="btn">Выбрать напиток</button></a><a href="#house"><button class="ghost">О доме</button></a></div>
     </div>
-    <div class="shelf"><svg id="heroArt" viewBox="0 0 600 430" role="img" aria-label="Бутылки на полке"></svg></div>
+    <div class="stage"><svg id="heroArt" viewBox="0 0 640 560" role="img" aria-label="Бутылки шампанского, вина и коньяка"></svg></div>
   </div>
 </section>
-<section class="facts"><div class="wrap">
-  <div><b>Дубай</b>доставка по городу</div>
-  <div><b>Наличные или карта</b>оплата курьеру</div>
-  <div><b>WhatsApp</b>заказ в одно сообщение</div>
-  <div><b>21+</b>продажа только взрослым</div>
+
+<style>
+.marks{border-bottom:1px solid var(--line)}
+.marks .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-top:26px;padding-bottom:26px}
+.marks b{display:block;font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:500;line-height:1.1}
+.marks span{color:var(--soft);font-size:14px}
+@media(max-width:820px){.marks .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="marks"><div class="wrap">
+  <div><b>Дома с 1724 года</b><span>в нашей подборке</span></div>
+  <div><b>По всему Дубаю</b><span>доставка курьером</span></div>
+  <div><b>Наличные или карта</b><span>оплата при получении</span></div>
+  <div><b>Только 21+</b><span>курьер проверяет документ</span></div>
 </div></section>
 
 <style>
-#catalog{padding:48px 0 20px}
-.cathead{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between;margin-bottom:18px}
-.search{flex:1 1 260px;max-width:380px;height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px}
-.chips{display:flex;gap:8px;padding-bottom:6px;margin-bottom:22px}
-.chip{flex:none;background:var(--card);color:var(--ink);border:1.5px solid var(--line);padding:0 16px;font-weight:600}
-.chip[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:#fff}
-.chip small{opacity:.7;margin-left:4px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px;position:relative}
-.card .pic{height:170px;border-radius:12px;background:linear-gradient(180deg,light-dark(#f6e4e8,#3e1424),light-dark(#efd3da,#4a1a2b));display:grid;place-items:center}
-.card .pic svg{height:150px}
-.card .tag{position:absolute;top:22px;left:22px;background:var(--acc);color:var(--accInk);font-size:13px;font-weight:700;border-radius:8px;padding:2px 8px}
-.card h3{font-family:Inter,sans-serif;font-size:16px;font-weight:600;line-height:1.3;margin-top:4px}
-.card .meta{font-size:13px;color:var(--soft)}
-.card .row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:6px;gap:8px}
-.price{font-family:"Big Shoulders Display",sans-serif;font-size:26px;font-weight:900}
-.add{background:var(--wine);color:#fff;font-weight:700;padding:0 14px}
-.qty{display:flex;align-items:center;gap:4px}
-.qty button{width:40px;min-height:40px;background:var(--line);color:var(--ink);font-weight:700;font-size:18px}
-.qty b{min-width:26px;text-align:center}
-.empty{padding:30px;text-align:center;color:var(--soft)}
-.note{font-size:13px;color:var(--soft);margin:14px 0 0}
+#catalog{padding:70px 0 20px}
+.cathead{display:flex;flex-wrap:wrap;gap:18px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.search{flex:1 1 260px;max-width:360px;height:48px;border:0;border-bottom:1px solid var(--ink);background:transparent;color:var(--ink);padding:0 2px}
+.chips{display:flex;gap:6px;margin-bottom:30px;border-bottom:1px solid var(--line)}
+.chip{flex:none;background:transparent;color:var(--soft);padding:0 14px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.chip[aria-pressed=true]{color:var(--ink);border-color:var(--wine2);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:34px 22px}
+.card{display:flex;flex-direction:column;cursor:pointer}
+.pic{aspect-ratio:4/5;background:var(--paper);display:grid;place-items:center;position:relative;overflow:hidden}
+.pic svg{height:84%;transition:transform .4s}
+.pic img{width:100%;height:100%;object-fit:contain;padding:8%}
+.card:hover .pic svg{transform:translateY(-6px)}
+.pic .year{position:absolute;top:12px;left:14px;font-size:12px;color:var(--soft)}
+.pic .tag{position:absolute;top:12px;right:12px;background:var(--wine);color:var(--on);font-size:12px;padding:3px 9px}
+.card .house{font-size:13px;color:var(--soft);margin-top:14px}
+.card h3{font-size:24px;margin-top:2px}
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.price{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600}
+.price small{font-family:Manrope,sans-serif;font-size:13px;font-weight:500;color:var(--soft)}
+.add{background:transparent;color:var(--ink);border:1px solid var(--ink);padding:0 14px;min-height:42px;font-size:14px}
+.add:hover{background:var(--ink);color:var(--bg)}
+.qty{display:flex;align-items:center;border:1px solid var(--ink)}
+.qty button{width:38px;min-height:40px;background:transparent;color:var(--ink);font-size:18px}
+.qty b{min-width:24px;text-align:center;font-weight:600}
+.empty{padding:40px 0;color:var(--soft)}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}.card h3{font-size:20px}.card .row{flex-wrap:wrap}.add{width:100%}.price{font-size:22px}}
+.note{font-size:13px;color:var(--soft);margin:26px 0 0}
 </style>
 <section id="catalog"><div class="wrap">
-  <div class="cathead"><h2>Каталог</h2><input id="q" class="search" type="search" placeholder="Поиск: виски, Moët, розовое…" aria-label="Поиск по каталогу"></div>
+  <div class="cathead"><div><h2>Погреб</h2><p class="lead" style="margin:10px 0 0">Нажмите на бутылку, чтобы прочитать её историю.</p></div><input id="q" class="search" type="search" placeholder="Поиск: Moët, коньяк, розовое…" aria-label="Поиск по каталогу"></div>
   <div class="chips scroll" id="chips"></div>
   <div class="grid" id="grid"></div>
-  <p class="note">Товары и цены на этой странице — примеры для показа. Замените их своим ассортиментом.</p>
+  <p class="note">Цены указаны для примера, вместо фотографий пока рисунки бутылок.</p>
 </div></section>
 
 <style>
-#how{background:var(--band);color:#fbeef1;padding:48px 0;margin-top:40px}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
-.step{border-top:3px solid var(--acc);padding-top:14px}
-.step b{font-family:"Big Shoulders Display",sans-serif;font-size:40px;color:var(--acc);line-height:1}
-.step p{margin:6px 0 0;color:#f0cdd6}
-@media(max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#house{background:var(--wine);color:var(--on);margin-top:70px;padding:80px 0}
+#house .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:center}
+#house h2{color:#fff}
+#house p{color:#e6c8cf;font-size:17px}
+.timeline{display:grid;gap:0}
+.tl{display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid #ffffff22}
+.tl b{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:500;color:var(--brass);line-height:1}
+.tl span{color:#f1dde2}
+@media(max-width:820px){#house .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="house"><div class="wrap">
+  <div>
+    <h2>Три века в одном погребе</h2>
+    <p>Мы собрали напитки домов, которые веками хранят свои рецепты. У каждой бутылки своя история, и мы рассказываем её прямо в каталоге.</p>
+    <a href="#catalog"><button class="btn" style="margin-top:14px">Смотреть каталог</button></a>
+  </div>
+  <div class="timeline" id="timeline"></div>
+</div></section>
+
+<style>
+#how{padding:80px 0 10px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:30px}
+.step b{display:block;font-family:"Cormorant Garamond",serif;font-size:52px;font-weight:500;color:var(--wine2);line-height:1}
+.step p{margin:8px 0 0;color:var(--soft)}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section id="how"><div class="wrap">
-  <h2 style="color:#fff">Как заказать</h2>
+  <h2>Как заказать</h2>
   <div class="steps">
-    <div class="step"><b>1</b><p>Выберите напитки и добавьте их в корзину.</p></div>
-    <div class="step"><b>2</b><p>Укажите имя, телефон и адрес доставки.</p></div>
-    <div class="step"><b>3</b><p>Нажмите «Отправить в WhatsApp»: заказ уйдёт готовым сообщением.</p></div>
-    <div class="step"><b>4</b><p>Оператор подтвердит заказ, курьер привезёт его по адресу.</p></div>
+    <div class="step"><b>1</b><p>Выберите бутылки и добавьте их в корзину.</p></div>
+    <div class="step"><b>2</b><p>Укажите имя, телефон и адрес.</p></div>
+    <div class="step"><b>3</b><p>Отправьте заказ в WhatsApp одним нажатием.</p></div>
+    <div class="step"><b>4</b><p>Мы подтвердим заказ, курьер привезёт его к двери.</p></div>
   </div>
 </div></section>
 
 <style>
-#delivery,#contacts{padding:48px 0 10px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:20px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
-.box h3{font-size:28px;margin-bottom:8px}
-.box ul{margin:0;padding-left:20px}
-.box li{margin:6px 0}
+#delivery,#contacts{padding:70px 0 10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:26px}
+.box{background:var(--paper);padding:28px}
+.box h3{font-size:30px;margin-bottom:10px}
+.box ul{margin:0;padding-left:18px}
+.box li{margin:8px 0}
 .blank{color:var(--soft);font-style:italic}
-@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="delivery"><div class="wrap">
   <h2>Доставка и оплата</h2>
@@ -142,7 +177,7 @@ header nav a:hover{color:#fff}
     <div class="box"><h3>Доставка</h3><ul>
       <li>По Дубаю. Районы, время и стоимость: <span class="blank">укажите свои условия</span></li>
       <li>Часы работы: <span class="blank">укажите</span></li>
-      <li>Курьер проверяет документ: продажа только лицам старше 21 года.</li>
+      <li>Курьер проверяет документ: продажа только с 21 года.</li>
     </ul></div>
     <div class="box"><h3>Оплата</h3><ul>
       <li>Наличными или картой курьеру при получении.</li>
@@ -161,40 +196,40 @@ header nav a:hover{color:#fff}
       <li>Адрес: <span class="blank">укажите</span></li>
     </ul></div>
     <div class="box"><h3>Важно</h3><ul>
-      <li>Сайт не принимает оплату: заказ отправляется сообщением, оператор подтверждает его вручную.</li>
-      <li>Пожалуйста, употребляйте алкоголь ответственно.</li>
+      <li>Сайт не принимает оплату: заказ приходит сообщением, мы подтверждаем его вручную.</li>
+      <li>Пожалуйста, наслаждайтесь ответственно.</li>
     </ul></div>
   </div>
 </div></section>
 
 <style>
-footer{background:var(--band);color:#d9b3bd;margin-top:48px;padding:26px 0;font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer{background:#1a0710;color:#bfa3aa;margin-top:80px;padding:34px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;align-items:center}
 </style>
-<footer><div class="wrap"><span class="logo">THE <b>DRINKS</b> HOUSE</span><span>Доставка напитков по Дубаю · Только 21+</span></div></footer>
+<footer><div class="wrap"><span class="logo">THE DRINKS <i>HOUSE</i></span><span>Доставка напитков по Дубаю · Только 21+</span></div></footer>
 
 <style>
-.veil{position:fixed;inset:0;background:rgba(20,3,9,.6);z-index:40;display:none}
+.veil{position:fixed;inset:0;background:#0e030780;z-index:40;display:none;backdrop-filter:blur(2px)}
 .veil.on{display:block}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);z-index:50;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--bg);z-index:50;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
 .drawer.on{transform:none}
-.dhead{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:var(--band);color:#fff}
-.dhead h2{font-size:30px}
-.dhead button{background:transparent;color:#fff;font-size:26px;width:44px}
-.dbody{overflow:auto;padding:16px 18px;flex:1}
-.line{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.line svg{height:54px}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--line)}
+.dhead h2{font-size:34px}
+.x{background:transparent;color:inherit;font-size:28px;width:46px}
+.dbody{overflow:auto;padding:12px 22px;flex:1}
+.line{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line svg{height:60px}
 .line small{display:block;color:var(--soft)}
-.total{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0}
-form label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
-form input,form select,form textarea{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 12px}
-.dfoot{padding:14px 18px;border-top:1px solid var(--line);display:grid;gap:8px}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0}
+form label{display:block;font-size:13px;color:var(--soft);margin:14px 0 4px}
+form input,form select,form textarea{width:100%;min-height:46px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:10px 12px}
+.dfoot{padding:16px 22px;border-top:1px solid var(--line);display:grid;gap:8px}
 .msg{font-size:14px;color:var(--soft);margin:0}
-.msg.err{color:#d93a3a}
+.msg.err{color:#c2334f}
 </style>
 <div class="veil" id="veil"></div>
 <aside class="drawer" id="drawer" aria-label="Корзина">
-  <div class="dhead"><h2>Корзина</h2><button id="closeCart" aria-label="Закрыть">×</button></div>
+  <div class="dhead"><h2>Корзина</h2><button class="x" id="closeCart" aria-label="Закрыть">×</button></div>
   <div class="dbody">
     <div id="lines"></div>
     <div class="total"><span>Итого</span><span class="price" id="sum">0 AED</span></div>
@@ -204,29 +239,49 @@ form input,form select,form textarea{width:100%;min-height:46px;border-radius:12
       <label for="fAddr">Адрес доставки</label><input id="fAddr" autocomplete="street-address" placeholder="Район, здание, квартира" required>
       <label for="fPay">Оплата</label><select id="fPay"><option>Наличными курьеру</option><option>Картой курьеру</option></select>
       <label for="fNote">Комментарий</label><textarea id="fNote" rows="2" placeholder="Время, подъезд, пожелания"></textarea>
-      <label style="display:flex;gap:10px;align-items:center;font-weight:500"><input id="fAge" type="checkbox" required style="width:22px;min-height:22px"> Мне исполнился 21 год</label>
+      <label style="display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px"><input id="fAge" type="checkbox" required style="width:22px;min-height:22px"> Мне исполнился 21 год</label>
     </form>
   </div>
   <div class="dfoot">
-    <button class="btn" id="send">Отправить в WhatsApp</button>
+    <button class="btn dark" id="send">Отправить заказ в WhatsApp</button>
     <button class="ghost" id="copy">Скопировать текст заказа</button>
     <p class="msg" id="msg"></p>
   </div>
 </aside>
 
 <style>
-.gate{position:fixed;inset:0;z-index:60;background:var(--band);color:#fff;display:grid;place-items:center;padding:20px;text-align:center}
+.sheet{position:fixed;inset:0;z-index:55;display:none;place-items:center;padding:16px}
+.sheet.on{display:grid}
+.sheet .in{background:var(--bg);width:min(920px,100%);max-height:92vh;overflow:auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);position:relative}
+.sheet .pic{aspect-ratio:auto;min-height:100%}
+.sheet .pic svg{height:min(70vh,520px)}
+.sheet .txt{padding:34px 32px}
+.sheet .x{position:absolute;top:6px;right:6px;z-index:2}
+.sheet .house{color:var(--brass);font-size:14px}
+.sheet h3{font-size:clamp(34px,5vw,48px);margin:6px 0 4px}
+.sheet .meta{color:var(--soft);font-size:14px}
+.sheet .story{font-size:16px;margin:20px 0}
+.sheet dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0 0 24px;font-size:14px}
+.sheet dt{color:var(--soft)}
+.sheet dd{margin:0}
+.sheet .row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+@media(max-width:720px){.sheet{padding:0;place-items:end stretch}.sheet .in{grid-template-columns:minmax(0,1fr);max-height:94vh}.sheet .pic{height:300px}.sheet .pic svg{height:260px}.sheet .txt{padding:24px 20px}}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="О напитке"><div class="in" id="sheetIn"></div></div>
+
+<style>
+.gate{position:fixed;inset:0;z-index:60;background:radial-gradient(120% 90% at 50% 30%,#7a1530,#2c0510);color:#fff;display:grid;place-items:center;padding:20px;text-align:center}
 .gate[hidden]{display:none}
-.gate h2{font-size:clamp(40px,7vw,64px)}
-.gate p{color:#f0cdd6;max-width:26em;margin:14px auto 22px}
+.gate h2{font-size:clamp(44px,8vw,72px);margin-top:28px}
+.gate p{color:#e6c8cf;max-width:26em;margin:16px auto 28px}
 .gate .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.gate .ghost{color:#fff}
+.gate .ghost{color:#fff;border-color:#ffffff66}
 </style>
 <div class="gate" id="gate">
   <div>
-    <span class="logo">THE <b>DRINKS</b> HOUSE</span>
-    <h2>Вам есть 21 год?</h2>
-    <p>Сайт продаёт алкогольные напитки. Заходить на него и делать заказ можно только с 21 года.</p>
+    <span class="logo">THE DRINKS <i>HOUSE</i></span>
+    <h2>Вам исполнился 21 год?</h2>
+    <p>На сайте продаются алкогольные напитки. Заходить и делать заказ можно только с 21 года.</p>
     <div class="acts"><button class="btn" id="yes">Да, мне есть 21</button><button class="ghost" id="no">Нет</button></div>
     <p id="noMsg" hidden>Извините, сайт доступен только совершеннолетним.</p>
   </div>
@@ -234,110 +289,136 @@ form input,form select,form textarea{width:100%;min-height:46px;border-radius:12
 
 <script>
 {
-// Номер WhatsApp для заказов: только цифры, с кодом страны, например "971501234567".
+// Номер WhatsApp для заказов: только цифры с кодом страны, например "971501234567".
 const WHATSAPP = "";
+// Фото товаров: положите файл img/<id>.jpg (например img/c1.jpg) — он заменит рисунок бутылки.
+const PHOTOS = [];
 
-const cats=[["all","Все"],["wine","Вино"],["champ","Шампанское"],["whisky","Виски"],["cognac","Коньяк"],["vodka","Водка"],["tequila","Текила"],["gin","Джин"],["rum","Ром"],["beer","Пиво"]];
+const cats=[["all","Все"],["champ","Шампанское"],["wine","Вино"],["cognac","Коньяк"],["whisky","Виски"],["vodka","Водка"],["tequila","Текила"],["gin","Джин"],["rum","Ром"],["beer","Пиво"]];
+// id, категория, дом, название, страна · объём, цена, цвет стекла, форма, год основания, история, вкус, метка
 const P=[
-["w1","wine","Кьянти, красное сухое","Италия · 0,75 л",90,"#6d1029","wine"],
-["w2","wine","Совиньон блан, белое сухое","Новая Зеландия · 0,75 л",110,"#d9d07a","wine"],
-["w3","wine","Розе Прованс","Франция · 0,75 л",120,"#f2a7b4","wine","Хит"],
-["c1","champ","Moët & Chandon Brut Impérial","Франция · 0,75 л",340,"#24311f","champ","Хит"],
-["c2","champ","Veuve Clicquot Brut","Франция · 0,75 л",380,"#2b2f24","champ"],
-["c3","champ","Prosecco DOC","Италия · 0,75 л",95,"#3d5a2e","champ"],
-["k1","whisky","Jameson","Ирландия · 0,7 л",150,"#3f6b33","whisky"],
-["k2","whisky","Chivas Regal 12","Шотландия · 0,7 л",230,"#a8641f","whisky","Хит"],
-["k3","whisky","Jack Daniel's Old No.7","США · 0,7 л",190,"#7a3f12","square"],
-["k4","whisky","The Macallan 12 Double Cask","Шотландия · 0,7 л",520,"#b8742a","whisky"],
-["n1","cognac","Hennessy VS","Франция · 0,7 л",250,"#8a4b12","cognac"],
-["n2","cognac","Rémy Martin VSOP","Франция · 0,7 л",380,"#93511b","cognac"],
-["v1","vodka","Русский Стандарт","Россия · 0,7 л",120,"#dfe7ee","vodka"],
-["v2","vodka","Grey Goose","Франция · 0,75 л",260,"#e8eef3","vodka","Хит"],
-["v3","vodka","Beluga Noble","Россия · 0,7 л",320,"#e3e6e9","vodka"],
-["t1","tequila","Olmeca Silver","Мексика · 0,7 л",150,"#e6f0e9","square"],
-["t2","tequila","Patrón Silver","Мексика · 0,75 л",290,"#eaf2f0","cognac"],
-["g1","gin","Bombay Sapphire","Великобритания · 0,7 л",160,"#3d7fc1","square"],
-["g2","gin","Hendrick's","Шотландия · 0,7 л",240,"#2c2c26","cognac"],
-["r1","rum","Bacardi Carta Blanca","Пуэрто-Рико · 0,7 л",110,"#e8ecef","vodka"],
-["r2","rum","Havana Club 7 Años","Куба · 0,7 л",170,"#7f4513","whisky"],
-["b1","beer","Peroni Nastro Azzurro","6 × 0,33 л",75,"#3d6b2c","beer"],
-["b2","beer","Corona Extra","6 × 0,355 л",80,"#f0d36a","beer","Хит"],
-["b3","beer","Stella Artois","6 × 0,33 л",70,"#4b6b2a","beer"]
-].map(([id,cat,name,meta,price,color,shape,tag])=>({id,cat,name,meta,price,color,shape,tag}));
+["c1","champ","Moët & Chandon","Brut Impérial","Франция, Шампань · 0,75 л",340,"#1f2a1c","champ",1743,"Дом основал Клод Моэ в Эперне в 1743 году. Шампанское Moët подавали ко двору Людовика XV, а Наполеон останавливался в доме по пути с полей сражений. Brut Impérial — главное вино дома.","Зелёное яблоко, белые цветы, бриошь","Хит"],
+["c2","champ","Veuve Clicquot","Yellow Label Brut","Франция, Шампань · 0,75 л",380,"#26281f","champ",1772,"Барб-Николь Клико овдовела в 27 лет и сама возглавила дом. Ей приписывают изобретение пюпитра для ремюажа, благодаря которому шампанское стало прозрачным. Жёлтая этикетка — её подпись.","Груша, бриошь, ваниль",""],
+["c3","champ","Prosecco","DOC Extra Dry","Италия, Венето · 0,75 л",95,"#3a5530","champ",null,"Просекко делают на северо-востоке Италии из винограда глера. Пузырьки появляются в больших чанах, поэтому вино остаётся лёгким и фруктовым.","Персик, цитрус, акация",""],
+["w1","wine","Chianti","Classico DOCG","Италия, Тоскана · 0,75 л",90,"#4a0b1d","wine",null,"Кьянти Классико производят между Флоренцией и Сиеной. Символ региона — чёрный петух на горлышке. Основа вина — санджовезе.","Вишня, фиалка, травы",""],
+["w2","wine","Marlborough","Sauvignon Blanc","Новая Зеландия · 0,75 л",110,"#c9c06a","wine",null,"Мальборо на севере Южного острова прославил новозеландский совиньон блан. Солнечные дни и холодные ночи дают вину яркую кислотность.","Маракуйя, лайм, свежескошенная трава",""],
+["w3","wine","Côtes de Provence","Rosé","Франция, Прованс · 0,75 л",120,"#efa9b3","wine",null,"Прованс — родина бледного сухого розе. Здесь его пьют летом у моря, и большая часть вин региона — розовые.","Клубника, грейпфрут, морская соль","Хит"],
+["n1","cognac","Hennessy","V.S","Франция, Коньяк · 0,7 л",250,"#7c4012","cognac",1765,"Ирландский офицер Ричард Хеннесси основал дом в городе Коньяк в 1765 году. Сегодня это крупнейший коньячный дом мира, а семья Филью уже восемь поколений отвечает за купажи.","Миндаль, дуб, ваниль",""],
+["n2","cognac","Rémy Martin","V.S.O.P","Франция, Коньяк · 0,7 л",380,"#8a4818","cognac",1724,"Дом основан в 1724 году и работает только со спиртами из Гранд и Пти Шампани — лучших крю Коньяка. Кентавр на этикетке — знак дома.","Абрикос, ваниль, лакрица","Хит"],
+["k1","whisky","The Macallan","12 Years Double Cask","Шотландия, Спейсайд · 0,7 л",520,"#a8692a","whisky",1824,"Винокурня получила лицензию в 1824 году. Macallan славится выдержкой в бочках из-под хереса и маленькими перегонными кубами.","Мёд, апельсин, имбирь",""],
+["k2","whisky","Chivas Regal","12 Years","Шотландия · 0,7 л",230,"#98591c","whisky",1801,"История начинается с бакалейной лавки в Абердине, открытой в 1801 году. Братья Чивас первыми начали смешивать выдержанные виски для мягкого купажа.","Мёд, яблоко, ваниль","Хит"],
+["k3","whisky","Jack Daniel's","Old No.7","США, Теннесси · 0,7 л",190,"#5a2c0c","square",1866,"Винокурня в Линчберге зарегистрирована в 1866 году. Перед выдержкой виски фильтруют через древесный уголь клёна — так получается его мягкость.","Карамель, ваниль, дымок",""],
+["k4","whisky","Jameson","Irish Whiskey","Ирландия · 0,7 л",150,"#2f5a2a","whisky",1780,"Джон Джеймсон основал винокурню в Дублине в 1780 году. Ирландский виски перегоняют трижды, поэтому он мягче шотландского.","Ваниль, орех, специи",""],
+["v1","vodka","Grey Goose","Original","Франция · 0,75 л",260,"#dfe6ec","vodka",1997,"Водку Grey Goose создали во Франции в 1997 году из пшеницы региона Бос и родниковой воды Коньяка.","Чистая, мягкая, с миндальной нотой","Хит"],
+["v2","vodka","Beluga","Noble","Россия, Сибирь · 0,7 л",320,"#dde2e6","vodka",null,"Beluga делают на Мариинском заводе в Сибири из солодового спирта и артезианской воды. После фильтрации водка отдыхает несколько недель.","Мягкая, со сливочной нотой",""],
+["v3","vodka","Русский Стандарт","Original","Россия · 0,7 л",120,"#e2e8ee","vodka",1998,"Водку выпускают в Санкт-Петербурге с 1998 года из пшеницы и ладожской воды.","Чистая, хлебная",""],
+["t1","tequila","Patrón","Silver","Мексика, Халиско · 0,75 л",290,"#e6efec","cognac",1989,"Patrón делают в высокогорьях Халиско только из голубой агавы. Каждую бутылку выдувают и нумеруют вручную.","Агава, цитрус, перец",""],
+["g1","gin","Hendrick's","Gin","Шотландия · 0,7 л",240,"#27261f","cognac",1999,"Джин появился в 1999 году. Его знаменитые ноты — огурец и роза, которые добавляют уже после перегонки.","Огурец, роза, можжевельник",""],
+["g2","gin","Bombay Sapphire","London Dry","Англия · 0,7 л",160,"#3a78b8","square",1987,"Синюю бутылку выпустили в 1987 году. Десять трав и специй не кладут в спирт, а настаивают на его парах.","Можжевельник, цитрус, специи",""],
+["r1","rum","Havana Club","Añejo 7 Años","Куба · 0,7 л",170,"#6f3a10","whisky",1878,"Марку основала семья Аречабала в Карденасе в 1878 году. Семилетний ром — классика кубинского стиля.","Какао, табак, тропические фрукты",""],
+["b1","beer","Peroni","Nastro Azzurro","Италия · 6 × 0,33 л",75,"#305a26","beer",1846,"Пивоварня Peroni появилась в 1846 году и позже переехала в Рим. Nastro Azzurro — «Голубая лента» — названо в честь итальянского лайнера.","Светлое, сухое, освежающее",""],
+["b2","beer","Corona","Extra","Мексика · 6 × 0,355 л",80,"#efd068","beer",1925,"Корону начали варить в Мехико в 1925 году. Пьют её прямо из бутылки с долькой лайма.","Лёгкое, светлое","Хит"],
+["b3","beer","Stella Artois","Premium Lager","Бельгия · 6 × 0,33 л",70,"#3e5c24","beer",1926,"Пиво сварили в Лёвене в 1926 году как рождественское. Пивоваренная традиция города восходит к 1366 году — эта дата и сейчас на этикетке.","Солод, хмель, лёгкая горчинка",""]
+].map(([id,cat,house,name,meta,price,color,shape,year,story,taste,tag])=>({id,cat,house,name,meta,price,color,shape,year,story,taste,tag}));
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
-
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=n=>n.toLocaleString("ru-RU")+" AED";
 
-// Бутылка: форма по типу напитка, цвет стекла/жидкости, светлая этикетка.
-function bottle(shape,color,w=60){
-  const S={
-    wine:"M24 0h12v34c0 10 14 14 14 28v86a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8V62c0-14 14-18 14-28Z",
-    champ:"M23 0h14v30c0 14 16 18 16 34v84a8 8 0 0 1-8 8H15a8 8 0 0 1-8-8V64c0-16 16-20 16-34Z",
-    whisky:"M24 0h12v26c0 6 6 8 12 12 4 3 4 8 4 12v98a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8V50c0-4 0-9 4-12 6-4 12-6 12-12Z",
-    square:"M23 0h14v28l10 10h3v112a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6V38h3l10-10Z",
-    cognac:"M25 0h10v34c18 6 22 28 22 52v56a14 14 0 0 1-14 14H17A14 14 0 0 1 3 142V86c0-24 4-46 22-52Z",
-    vodka:"M25 0h10v40c8 4 12 10 12 18v92a6 6 0 0 1-6 6H19a6 6 0 0 1-6-6V58c0-8 4-14 12-18Z",
-    beer:"M25 0h10v40c6 6 10 14 10 22v88a6 6 0 0 1-6 6H21a6 6 0 0 1-6-6V62c0-8 4-16 10-22Z"
-  };
-  return `<svg viewBox="0 0 60 160" width="${w}" aria-hidden="true"><path d="${S[shape]}" fill="${color}" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/><rect x="22" y="0" width="16" height="9" rx="2" fill="#c9a24a"/><rect x="${shape=="cognac"?12:15}" y="88" width="${shape=="cognac"?36:30}" height="38" rx="4" fill="#fbf4ea" opacity=".95"/><rect x="${shape=="cognac"?18:20}" y="98" width="${shape=="cognac"?24:20}" height="4" rx="2" fill="#8e1b3a"/><rect x="${shape=="cognac"?20:22}" y="108" width="${shape=="cognac"?20:16}" height="3" rx="1.5" fill="#bfa6ad"/><path d="M18 46v40" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/></svg>`;
+// Рисунок бутылки: стекло с бликом, фольга, этикетка с названием дома.
+const S={
+ wine:"M25 0h14v40c0 12 15 16 15 32v104a10 10 0 0 1-10 10H20a10 10 0 0 1-10-10V72c0-16 15-20 15-32Z",
+ champ:"M24 0h16v34c0 16 18 20 18 38v104a10 10 0 0 1-10 10H16A10 10 0 0 1 6 176V72c0-18 18-22 18-38Z",
+ whisky:"M25 0h14v30c0 7 7 9 14 14 5 4 5 9 5 14v118a10 10 0 0 1-10 10H16a10 10 0 0 1-10-10V58c0-5 0-10 5-14 7-5 14-7 14-14Z",
+ square:"M24 0h16v32l12 12h4v132a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V44h4l12-12Z",
+ cognac:"M26 0h12v40c20 8 24 32 24 60v64a18 18 0 0 1-18 18H20A18 18 0 0 1 2 164v-64c0-28 4-52 24-60Z",
+ vodka:"M26 0h12v46c9 5 13 12 13 22v108a8 8 0 0 1-8 8H21a8 8 0 0 1-8-8V68c0-10 4-17 13-22Z",
+ beer:"M26 0h12v46c7 7 11 16 11 26v104a8 8 0 0 1-8 8H23a8 8 0 0 1-8-8V72c0-10 4-19 11-26Z"
+};
+let gid=0;
+function bottle(p,w=64){
+  const g="g"+(gid++),wide=p.shape=="cognac",lx=wide?12:16,lw=wide?40:32,foil=p.shape=="champ"?44:14;
+  const lab=(p.house.length>12?p.house.split(" ").pop():p.house).toUpperCase();
+  return `<svg viewBox="0 0 64 186" width="${w}" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".3" stop-color="#fff" stop-opacity=".18"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient></defs>
+  <path d="${S[p.shape]}" fill="${p.color}"/><path d="${S[p.shape]}" fill="url(#${g})"/>
+  <rect x="${p.shape=="champ"?22:24}" y="0" width="${p.shape=="champ"?20:16}" height="${foil}" fill="#b39062"/><rect x="${p.shape=="champ"?22:24}" y="${foil-4}" width="${p.shape=="champ"?20:16}" height="3" fill="#7d5f37"/>
+  <rect x="${lx}" y="104" width="${lw}" height="46" fill="#fbf7f2"/><rect x="${lx+3}" y="107" width="${lw-6}" height="40" fill="none" stroke="#b39062" stroke-width=".7"/>
+  <text x="32" y="124" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="${Math.min(7,(lw-8)/lab.length*1.9)}" font-weight="600" fill="#2a1215">${esc(lab)}</text>
+  <rect x="${32-6}" y="130" width="12" height=".7" fill="#b39062"/><text x="32" y="140" text-anchor="middle" font-family="Manrope,sans-serif" font-size="3.6" fill="#7a6a6c">${p.year?"EST. "+p.year:esc(p.meta.split(",")[0].split(" ·")[0])}</text>
+  <path d="M19 52v44" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/></svg>`;
+}
+const pic=(p,w)=>PHOTOS.includes(p.id)?`<img src="img/${p.id}.jpg" alt="${esc(p.house+" "+p.name)}">`:bottle(p,w);
+
+// Сцена в шапке
+{
+  const set=[["w1",150,300],["c1",250,240],["n2",360,300],["c2",470,260]];
+  $("heroArt").innerHTML=`<defs><radialGradient id="glow"><stop offset="0" stop-color="#ffd9a8" stop-opacity=".35"/><stop offset="1" stop-color="#ffd9a8" stop-opacity="0"/></radialGradient><linearGradient id="tbl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0510"/><stop offset="1" stop-color="#16020a"/></linearGradient></defs>
+  <ellipse cx="330" cy="300" rx="300" ry="240" fill="url(#glow)"/>
+  <rect x="0" y="484" width="640" height="76" fill="url(#tbl)"/><rect x="0" y="482" width="640" height="2" fill="#b39062" opacity=".7"/>`+
+  set.map(([id,x,h])=>{const s=h/186*1.55;return `<g transform="translate(${x-32*s},${484-186*s}) scale(${s})">${bottle(byId[id]).replace(/<\/?svg[^>]*>/g,"")}</g><ellipse cx="${x}" cy="488" rx="${40*s}" ry="5" fill="#000" opacity=".35"/>`}).join("")+
+  `<g transform="translate(70,370)"><path d="M0 0h52c0 34-10 52-26 56v40h18v6H8v-6h18V56C10 52 0 34 0 0Z" fill="#ffffff22" stroke="#ffffff66" stroke-width="1.2"/><path d="M3 14h46c-2 22-10 36-23 38C13 50 5 36 3 14Z" fill="#7d1430" opacity=".9"/></g>`;
 }
 
-// Полка в шапке
-{
-  const pick=["c1","k2","w1","v2","n1","g1","b2","w3"].map(i=>byId[i]);
-  const xs=[20,92,160,232,300,380,452,520];
-  $("heroArt").innerHTML=`<rect x="0" y="392" width="600" height="14" rx="4" fill="#c8ff4d"/><rect x="0" y="406" width="600" height="24" fill="#2a0912"/>`+
-    pick.map((p,i)=>{const h=[300,260,280,250,230,270,210,290][i];return `<g transform="translate(${xs[i]},${392-h}) scale(${h/160})">${bottle(p.shape,p.color).replace(/<\/?svg[^>]*>/g,"")}</g>`}).join("")+
-    `<circle cx="540" cy="70" r="34" fill="#c8ff4d" opacity=".18"/><circle cx="80" cy="60" r="18" fill="#f2a7b4" opacity=".25"/>`;
-}
+// История домов
+$("timeline").innerHTML=P.filter(p=>p.year&&p.year<1900).sort((a,b)=>a.year-b.year).map(p=>`<div class="tl"><b>${p.year}</b><span><strong>${esc(p.house)}</strong>. ${esc(p.story.split(". ")[0])}.</span></div>`).join("");
 
 // Состояние
 let cart={},cat="all",q="";
 try{cart=JSON.parse(localStorage.getItem("tdh-cart")||"{}")||{}}catch(e){}
 const save=()=>{for(const k in cart)if(!byId[k]||cart[k]<1)delete cart[k];try{localStorage.setItem("tdh-cart",JSON.stringify(cart))}catch(e){}};
 
-function renderChips(){
-  $("chips").innerHTML=cats.map(([k,l])=>{const n=k=="all"?P.length:P.filter(p=>p.cat==k).length;return `<button class="chip" data-cat="${k}" aria-pressed="${k==cat}">${l}<small>${n}</small></button>`}).join("");
-}
-function qtyCtl(id){return `<div class="qty"><button data-dec="${id}" aria-label="Меньше">−</button><b>${cart[id]}</b><button data-inc="${id}" aria-label="Больше">+</button></div>`}
+function renderChips(){$("chips").innerHTML=cats.map(([k,l])=>`<button class="chip" data-cat="${k}" aria-pressed="${k==cat}">${l}</button>`).join("")}
+const qtyCtl=id=>`<div class="qty"><button data-dec="${id}" aria-label="Меньше">−</button><b>${cart[id]}</b><button data-inc="${id}" aria-label="Больше">+</button></div>`;
+const buy=p=>cart[p.id]?qtyCtl(p.id):`<button class="add" data-inc="${p.id}">В корзину</button>`;
 function renderGrid(){
   const t=q.trim().toLowerCase();
-  const list=P.filter(p=>(cat=="all"||p.cat==cat)&&(!t||(p.name+" "+p.meta+" "+cats.find(c=>c[0]==p.cat)[1]).toLowerCase().includes(t)));
-  $("grid").innerHTML=list.length?list.map(p=>`<article class="card">${p.tag?`<span class="tag">${p.tag}</span>`:""}<div class="pic">${bottle(p.shape,p.color)}</div><h3>${esc(p.name)}</h3><div class="meta">${esc(p.meta)}</div><div class="row"><span class="price">${p.price}<small style="font-size:15px"> AED</small></span>${cart[p.id]?qtyCtl(p.id):`<button class="add" data-inc="${p.id}">В корзину</button>`}</div></article>`).join(""):`<div class="empty">Ничего не нашлось. Попробуйте другое слово.</div>`;
+  const list=P.filter(p=>(cat=="all"||p.cat==cat)&&(!t||[p.house,p.name,p.meta,p.taste,cats.find(c=>c[0]==p.cat)[1]].join(" ").toLowerCase().includes(t)));
+  $("grid").innerHTML=list.length?list.map(p=>`<article class="card" data-open="${p.id}" tabindex="0" aria-label="${esc(p.house+" "+p.name)}"><div class="pic">${p.year?`<span class="year">с ${p.year}</span>`:""}${p.tag?`<span class="tag">${p.tag}</span>`:""}${pic(p)}</div><div class="house">${esc(p.house)} · ${esc(p.meta.split(" · ")[0])}</div><h3>${esc(p.name)}</h3><div class="row"><span class="price">${p.price} <small>AED</small></span>${buy(p)}</div></article>`).join(""):`<div class="empty">Ничего не нашлось. Попробуйте другое слово.</div>`;
 }
-function total(){return Object.entries(cart).reduce((s,[k,n])=>s+byId[k].price*n,0)}
+let openId=null;
+function renderSheet(){
+  const p=byId[openId];if(!p)return;
+  $("sheetIn").innerHTML=`<button class="x" id="closeSheet" aria-label="Закрыть">×</button><div class="pic">${pic(p,150)}</div><div class="txt"><div class="house">${esc(p.house)}${p.year?" · с "+p.year+" года":""}</div><h3>${esc(p.name)}</h3><div class="meta">${esc(p.meta)}</div><p class="story">${esc(p.story)}</p><dl><dt>Во вкусе</dt><dd>${esc(p.taste)}</dd><dt>Категория</dt><dd>${cats.find(c=>c[0]==p.cat)[1]}</dd></dl><div class="row"><span class="price">${p.price} <small>AED</small></span>${buy(p)}</div></div>`;
+}
+const total=()=>Object.entries(cart).reduce((s,[k,n])=>s+byId[k].price*n,0);
 function renderCart(){
   const items=Object.entries(cart);
   $("cartCount").textContent=items.reduce((s,[,n])=>s+n,0);
-  $("lines").innerHTML=items.length?items.map(([k,n])=>{const p=byId[k];return `<div class="line">${bottle(p.shape,p.color,30)}<div>${esc(p.name)}<small>${p.price} AED × ${n} = ${p.price*n} AED</small></div>${qtyCtl(k)}</div>`}).join(""):`<p class="msg">Корзина пуста. Добавьте напитки из каталога.</p>`;
+  $("lines").innerHTML=items.length?items.map(([k,n])=>{const p=byId[k];return `<div class="line">${bottle(p,32)}<div>${esc(p.house+" "+p.name)}<small>${p.price} AED × ${n} = ${p.price*n} AED</small></div>${qtyCtl(k)}</div>`}).join(""):`<p class="msg" style="padding:20px 0">Корзина пуста. Выберите напитки в каталоге.</p>`;
   $("sum").textContent=fmt(total());
 }
-function all(){save();renderChips();renderGrid();renderCart()}
+function all(){save();renderGrid();renderCart();if(openId)renderSheet()}
 
+const sheet=v=>{$("sheet").classList.toggle("on",!!v);$("veil").classList.toggle("on",!!v||$("drawer").classList.contains("on"));if(v){openId=v;renderSheet();$("closeSheet").focus()}else openId=null};
+const drawer=v=>{$("drawer").classList.toggle("on",v);$("veil").classList.toggle("on",v)};
 document.addEventListener("click",e=>{
-  const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.cat){cat=b.dataset.cat;renderChips();renderGrid()}
-  if(b.dataset.inc){const id=b.dataset.inc;cart[id]=(cart[id]||0)+1;all()}
-  if(b.dataset.dec){const id=b.dataset.dec;cart[id]--;all()}
+  const b=e.target.closest("button");
+  if(b){
+    if(b.dataset.cat){cat=b.dataset.cat;renderChips();renderGrid();return}
+    if(b.dataset.inc){cart[b.dataset.inc]=(cart[b.dataset.inc]||0)+1;all();return}
+    if(b.dataset.dec){cart[b.dataset.dec]--;all();return}
+    if(b.id=="closeSheet"){sheet(null);return}
+  }
+  const c=e.target.closest("[data-open]");if(c)sheet(c.dataset.open);
+  if(e.target.id=="sheet")sheet(null);
+});
+document.addEventListener("keydown",e=>{
+  if(e.key=="Escape"){sheet(null);drawer(false)}
+  if(e.key=="Enter"&&e.target.dataset?.open)sheet(e.target.dataset.open);
 });
 $("q").addEventListener("input",e=>{q=e.target.value;renderGrid()});
-
-const open=v=>{$("drawer").classList.toggle("on",v);$("veil").classList.toggle("on",v)};
-$("openCart").onclick=()=>open(true);
-$("closeCart").onclick=()=>open(false);
-$("veil").onclick=()=>open(false);
-addEventListener("keydown",e=>{if(e.key=="Escape")open(false)});
+$("openCart").onclick=()=>{sheet(null);drawer(true)};
+$("closeCart").onclick=()=>drawer(false);
+$("veil").onclick=()=>{sheet(null);drawer(false)};
 
 function orderText(){
-  const lines=Object.entries(cart).map(([k,n])=>`• ${byId[k].name} — ${n} шт. × ${byId[k].price} = ${byId[k].price*n} AED`);
+  const lines=Object.entries(cart).map(([k,n])=>`• ${byId[k].house} ${byId[k].name} — ${n} шт. × ${byId[k].price} = ${byId[k].price*n} AED`);
   return `Заказ THE DRINKS HOUSE\n${lines.join("\n")}\nИтого: ${fmt(total())}\n\nИмя: ${$("fName").value}\nТелефон: ${$("fPhone").value}\nАдрес: ${$("fAddr").value}\nОплата: ${$("fPay").value}`+($("fNote").value?`\nКомментарий: ${$("fNote").value}`:"");
 }
 function check(){
   const m=$("msg");m.className="msg err";
   if(!Object.keys(cart).length){m.textContent="Корзина пуста.";return false}
-  for(const [id,label] of [["fName","имя"],["fPhone","телефон"],["fAddr","адрес"]])if(!$(id).value.trim()){m.textContent="Укажите "+label+".";$(id).focus();return false}
+  for(const [id,l] of [["fName","имя"],["fPhone","телефон"],["fAddr","адрес"]])if(!$(id).value.trim()){m.textContent="Укажите "+l+".";$(id).focus();return false}
   if(!$("fAge").checked){m.textContent="Подтвердите, что вам исполнился 21 год.";return false}
   m.className="msg";m.textContent="";return true;
 }
@@ -350,17 +431,16 @@ $("send").onclick=()=>{
 };
 $("copy").onclick=async()=>{
   if(!check())return;
-  try{await navigator.clipboard.writeText(orderText());$("msg").textContent="Текст заказа скопирован."}catch(e){$("msg").className="msg err";$("msg").textContent="Не удалось скопировать. Выделите текст вручную."}
+  try{await navigator.clipboard.writeText(orderText());$("msg").textContent="Текст заказа скопирован."}catch(e){$("msg").className="msg err";$("msg").textContent="Не удалось скопировать."}
 };
 if(WHATSAPP)$("waText").textContent="+"+WHATSAPP;
 
-// Возрастной вход
 let ok=false;try{ok=sessionStorage.getItem("tdh-21")=="1"}catch(e){}
 if(ok)$("gate").hidden=true;
 $("yes").onclick=()=>{$("gate").hidden=true;try{sessionStorage.setItem("tdh-21","1")}catch(e){}};
 $("no").onclick=()=>{$("noMsg").hidden=false};
 
-all();
+renderChips();all();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
