@@ -93,7 +93,7 @@ header nav a:hover{color:#fff}
 </style>
 <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
 <section class="marks"><div class="wrap">
-  <div><b>Дома с 1724 года</b><span>в нашей подборке</span></div>
+  <div><b>Дома с 1729 года</b><span>в нашей подборке</span></div>
   <div><b>По всему Дубаю</b><span>доставка курьером</span></div>
   <div><b>Наличные или карта</b><span>оплата при получении</span></div>
   <div><b>Только 21+</b><span>курьер проверяет документ</span></div>
@@ -112,7 +112,9 @@ header nav a:hover{color:#fff}
 .pic::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(#ffffff08,#0000);border-top:1px solid #cfae7422}
 .card:hover .pic{border-color:#cfae7480}
 .pic svg{height:80%;transition:transform .4s;filter:drop-shadow(0 18px 22px #000c)}
-.pic img{width:100%;height:100%;object-fit:contain;padding:8%}
+.pic img{width:100%;height:100%;object-fit:contain;padding:9%;mix-blend-mode:multiply;position:relative}
+.pic.ph{background:radial-gradient(70% 60% at 50% 40%,#ffffff,#ece4dc)}
+.pic.ph .year{color:#7a6a64}
 .card:hover .pic svg{transform:translateY(-6px)}
 .pic .year{position:absolute;top:12px;left:14px;font-size:12px;color:var(--soft)}
 .pic .tag{position:absolute;top:12px;right:12px;border:1px solid var(--brass);color:var(--brass);font-size:12px;padding:2px 9px}
@@ -146,10 +148,10 @@ header nav a:hover{color:#fff}
 </div></section>
 
 <section id="catalog"><div class="wrap">
-  <div class="cathead"><div><span class="kick">Коллекция</span><h2>Наш <em>погреб</em></h2><p class="lead" style="margin:10px 0 0">Нажмите на бутылку, чтобы прочитать её историю.</p></div><input id="q" class="search" type="search" placeholder="Поиск: Moët, коньяк, розовое…" aria-label="Поиск по каталогу"></div>
+  <div class="cathead"><div><span class="kick">Коллекция</span><h2>Наш <em>погреб</em></h2><p class="lead" style="margin:10px 0 0">88 позиций. Нажмите на бутылку, чтобы узнать историю дома.</p></div><input id="q" class="search" type="search" placeholder="Поиск: Moët, коньяк, розовое…" aria-label="Поиск по каталогу"></div>
   <div class="chips scroll" id="chips"></div>
   <div class="grid" id="grid"></div>
-  <p class="note">Цены указаны для примера, вместо фотографий пока рисунки бутылок.</p>
+  
 </div></section>
 
 <style>
@@ -320,34 +322,71 @@ form input,form select,form textarea{width:100%;min-height:46px;border:1px solid
 // Номер WhatsApp для заказов: только цифры с кодом страны, например "971501234567".
 const WHATSAPP = "";
 // Фото товаров: положите файл img/<id>.jpg (например img/c1.jpg) — он заменит рисунок бутылки.
-const PHOTOS = [];
-
-const cats=[["all","Все"],["champ","Шампанское"],["wine","Вино"],["cognac","Коньяк"],["whisky","Виски"],["vodka","Водка"],["tequila","Текила"],["gin","Джин"],["rum","Ром"],["beer","Пиво"]];
-// id, категория, дом, название, страна · объём, цена, цвет стекла, форма, год основания, история, вкус, метка
-const P=[
-["c1","champ","Moët & Chandon","Brut Impérial","Франция, Шампань · 0,75 л",340,"#1f2a1c","champ",1743,"Дом основал Клод Моэ в Эперне в 1743 году. Шампанское Moët подавали ко двору Людовика XV, а Наполеон останавливался в доме по пути с полей сражений. Brut Impérial — главное вино дома.","Зелёное яблоко, белые цветы, бриошь","Хит"],
-["c2","champ","Veuve Clicquot","Yellow Label Brut","Франция, Шампань · 0,75 л",380,"#26281f","champ",1772,"Барб-Николь Клико овдовела в 27 лет и сама возглавила дом. Ей приписывают изобретение пюпитра для ремюажа, благодаря которому шампанское стало прозрачным. Жёлтая этикетка — её подпись.","Груша, бриошь, ваниль",""],
-["c3","champ","Prosecco","DOC Extra Dry","Италия, Венето · 0,75 л",95,"#3a5530","champ",null,"Просекко делают на северо-востоке Италии из винограда глера. Пузырьки появляются в больших чанах, поэтому вино остаётся лёгким и фруктовым.","Персик, цитрус, акация",""],
-["w1","wine","Chianti","Classico DOCG","Италия, Тоскана · 0,75 л",90,"#4a0b1d","wine",null,"Кьянти Классико производят между Флоренцией и Сиеной. Символ региона — чёрный петух на горлышке. Основа вина — санджовезе.","Вишня, фиалка, травы",""],
-["w2","wine","Marlborough","Sauvignon Blanc","Новая Зеландия · 0,75 л",110,"#c9c06a","wine",null,"Мальборо на севере Южного острова прославил новозеландский совиньон блан. Солнечные дни и холодные ночи дают вину яркую кислотность.","Маракуйя, лайм, свежескошенная трава",""],
-["w3","wine","Côtes de Provence","Rosé","Франция, Прованс · 0,75 л",120,"#efa9b3","wine",null,"Прованс — родина бледного сухого розе. Здесь его пьют летом у моря, и большая часть вин региона — розовые.","Клубника, грейпфрут, морская соль","Хит"],
-["n1","cognac","Hennessy","V.S","Франция, Коньяк · 0,7 л",250,"#7c4012","cognac",1765,"Ирландский офицер Ричард Хеннесси основал дом в городе Коньяк в 1765 году. Сегодня это крупнейший коньячный дом мира, а семья Филью уже восемь поколений отвечает за купажи.","Миндаль, дуб, ваниль",""],
-["n2","cognac","Rémy Martin","V.S.O.P","Франция, Коньяк · 0,7 л",380,"#8a4818","cognac",1724,"Дом основан в 1724 году и работает только со спиртами из Гранд и Пти Шампани — лучших крю Коньяка. Кентавр на этикетке — знак дома.","Абрикос, ваниль, лакрица","Хит"],
-["k1","whisky","The Macallan","12 Years Double Cask","Шотландия, Спейсайд · 0,7 л",520,"#a8692a","whisky",1824,"Винокурня получила лицензию в 1824 году. Macallan славится выдержкой в бочках из-под хереса и маленькими перегонными кубами.","Мёд, апельсин, имбирь",""],
-["k2","whisky","Chivas Regal","12 Years","Шотландия · 0,7 л",230,"#98591c","whisky",1801,"История начинается с бакалейной лавки в Абердине, открытой в 1801 году. Братья Чивас первыми начали смешивать выдержанные виски для мягкого купажа.","Мёд, яблоко, ваниль","Хит"],
-["k3","whisky","Jack Daniel's","Old No.7","США, Теннесси · 0,7 л",190,"#5a2c0c","square",1866,"Винокурня в Линчберге зарегистрирована в 1866 году. Перед выдержкой виски фильтруют через древесный уголь клёна — так получается его мягкость.","Карамель, ваниль, дымок",""],
-["k4","whisky","Jameson","Irish Whiskey","Ирландия · 0,7 л",150,"#2f5a2a","whisky",1780,"Джон Джеймсон основал винокурню в Дублине в 1780 году. Ирландский виски перегоняют трижды, поэтому он мягче шотландского.","Ваниль, орех, специи",""],
-["v1","vodka","Grey Goose","Original","Франция · 0,75 л",260,"#dfe6ec","vodka",1997,"Водку Grey Goose создали во Франции в 1997 году из пшеницы региона Бос и родниковой воды Коньяка.","Чистая, мягкая, с миндальной нотой","Хит"],
-["v2","vodka","Beluga","Noble","Россия, Сибирь · 0,7 л",320,"#dde2e6","vodka",null,"Beluga делают на Мариинском заводе в Сибири из солодового спирта и артезианской воды. После фильтрации водка отдыхает несколько недель.","Мягкая, со сливочной нотой",""],
-["v3","vodka","Русский Стандарт","Original","Россия · 0,7 л",120,"#e2e8ee","vodka",1998,"Водку выпускают в Санкт-Петербурге с 1998 года из пшеницы и ладожской воды.","Чистая, хлебная",""],
-["t1","tequila","Patrón","Silver","Мексика, Халиско · 0,75 л",290,"#e6efec","cognac",1989,"Patrón делают в высокогорьях Халиско только из голубой агавы. Каждую бутылку выдувают и нумеруют вручную.","Агава, цитрус, перец",""],
-["g1","gin","Hendrick's","Gin","Шотландия · 0,7 л",240,"#27261f","cognac",1999,"Джин появился в 1999 году. Его знаменитые ноты — огурец и роза, которые добавляют уже после перегонки.","Огурец, роза, можжевельник",""],
-["g2","gin","Bombay Sapphire","London Dry","Англия · 0,7 л",160,"#3a78b8","square",1987,"Синюю бутылку выпустили в 1987 году. Десять трав и специй не кладут в спирт, а настаивают на его парах.","Можжевельник, цитрус, специи",""],
-["r1","rum","Havana Club","Añejo 7 Años","Куба · 0,7 л",170,"#6f3a10","whisky",1878,"Марку основала семья Аречабала в Карденасе в 1878 году. Семилетний ром — классика кубинского стиля.","Какао, табак, тропические фрукты",""],
-["b1","beer","Peroni","Nastro Azzurro","Италия · 6 × 0,33 л",75,"#305a26","beer",1846,"Пивоварня Peroni появилась в 1846 году и позже переехала в Рим. Nastro Azzurro — «Голубая лента» — названо в честь итальянского лайнера.","Светлое, сухое, освежающее",""],
-["b2","beer","Corona","Extra","Мексика · 6 × 0,355 л",80,"#efd068","beer",1925,"Корону начали варить в Мехико в 1925 году. Пьют её прямо из бутылки с долькой лайма.","Лёгкое, светлое","Хит"],
-["b3","beer","Stella Artois","Premium Lager","Бельгия · 6 × 0,33 л",70,"#3e5c24","beer",1926,"Пиво сварили в Лёвене в 1926 году как рождественское. Пивоваренная традиция города восходит к 1366 году — эта дата и сейчас на этикетке.","Солод, хмель, лёгкая горчинка",""]
-].map(([id,cat,house,name,meta,price,color,shape,year,story,taste,tag])=>({id,cat,house,name,meta,price,color,shape,year,story,taste,tag}));
+// Фото и цены — из каталога storedubae.net. Если фото не загрузится, вместо него рисуется бутылка.
+const IMG="https://storedubae.net/_sh/00/";
+const cats=[["all","Все"],["champ","Шампанское"],["wine","Вино"],["rose","Розовое вино"],["cognac","Коньяк"],["whisky","Виски"],["vodka","Водка"],["tequila","Текила"],["gin","Джин"],["rum","Ром"],["liqueur","Ликёр"],["absinthe","Абсент"],["beer","Пиво"],["breezer","Бризер"]];
+const LOOK={champ:["#1f2a1c","champ"],wine:["#4a0b1d","wine"],rose:["#efa9b3","wine"],cognac:["#7c4012","cognac"],whisky:["#98591c","whisky"],vodka:["#dfe6ec","vodka"],tequila:["#e6efec","cognac"],gin:["#3a78b8","square"],rum:["#6f3a10","whisky"],liqueur:["#5a3020","cognac"],absinthe:["#6fa83a","vodka"],beer:["#305a26","beer"],breezer:["#e05a7a","beer"]};
+// house: [год, история]
+const H={
+"Louis Roederer":[1776,"Cristal создали в 1876 году для русского царя Александра II. Его разливали в прозрачные бутылки, чтобы за столом императора было видно вино."],
+"Dom Pérignon":[1921,"Престижное шампанское дома Moët & Chandon названо в честь монаха-бенедиктинца Дома Периньона. Его делают только в лучшие годы, из винограда одного урожая."],
+"Krug":[1843,"Йозеф Круг основал дом в Реймсе в 1843 году. Krug выдерживают годами и собирают из десятков вин разных лет."],
+"Ruinart":[1729,"Ruinart — старейший дом Шампани, основан в Реймсе в 1729 году. Он славится шардоне и меловыми погребами XVIII века."],
+"Laurent-Perrier":[1812,"Дом основан в Турсюр-Марн в 1812 году. Laurent-Perrier одним из первых стал делать шампанское без добавления сахара."],
+"Moët & Chandon":[1743,"Дом основал Клод Моэ в Эперне в 1743 году. Шампанское Moët подавали ко двору Людовика XV, а Наполеон останавливался в доме по пути с полей сражений."],
+"Veuve Clicquot":[1772,"Барб-Николь Клико овдовела в 27 лет и сама возглавила дом. Ей приписывают изобретение пюпитра для ремюажа, благодаря которому шампанское стало прозрачным."],
+"Henkell":[1832,"Немецкий дом игристых вин из Висбадена. Henkell Trocken — одно из самых известных игристых Германии."],
+"Martini":[1863,"Martini & Rossi основан в Турине в 1863 году. Марка прославила итальянский вермут и игристое Асти."],
+"Hennessy":[1765,"Ирландский офицер Ричард Хеннесси основал дом в городе Коньяк в 1765 году. Сегодня это крупнейший коньячный дом мира, а семья Филью уже восемь поколений отвечает за купажи."],
+"Johnnie Walker":[1820,"Джон Уокер открыл бакалейную лавку в Килмарноке в 1820 году. Его купажи стали самым продаваемым шотландским виски в мире, а «шагающий человек» — знаком марки."],
+"Chivas Regal":[1801,"История начинается с бакалейной лавки в Абердине, открытой в 1801 году. Братья Чивас первыми начали смешивать выдержанные виски для мягкого купажа."],
+"The Macallan":[1824,"Винокурня получила лицензию в 1824 году. Macallan славится выдержкой в бочках из-под хереса и маленькими перегонными кубами."],
+"Glenfiddich":[1887,"Уильям Грант с сыновьями построил винокурню своими руками в 1887 году. Glenfiddich — один из первых односолодовых виски, который начали продавать по всему миру."],
+"Ballantine's":[1827,"Джордж Баллантайн открыл лавку в Эдинбурге в 1827 году. Его купаж стал одним из самых популярных шотландских виски."],
+"J&B":[1749,"История J&B начинается в Лондоне в 1749 году. Лёгкий купаж создали для американского рынка."],
+"Jack Daniel's":[1866,"Винокурня в Линчберге зарегистрирована в 1866 году. Перед выдержкой виски фильтруют через древесный уголь клёна — так получается его мягкость."],
+"Jameson":[1780,"Джон Джеймсон основал винокурню в Дублине в 1780 году. Ирландский виски перегоняют трижды, поэтому он мягче шотландского."],
+"Jim Beam":[1795,"Семья Бим делает бурбон в Кентукки с 1795 года. Рецепт передаётся уже через семь поколений."],
+"Grey Goose":[1997,"Водку Grey Goose создали во Франции в 1997 году из пшеницы региона Бос и родниковой воды Коньяка."],
+"Absolut":[1879,"Ларс Ульсон Смит придумал «абсолютно чистую» водку в Швеции в 1879 году. Её до сих пор делают в городке Ахус."],
+"Belvedere":[1993,"Польская ржаная водка, названа в честь президентского дворца в Варшаве, изображённого на бутылке."],
+"Русский Стандарт":[1998,"Водку выпускают в Санкт-Петербурге с 1998 года из пшеницы и ладожской воды."],
+"Don Julio":[1942,"Дон Хулио Гонсалес начал делать текилу в 1942 году, в 17 лет. Don Julio 1942 назван в честь этого года."],
+"Jose Cuervo":[1795,"Семья Куэрво получила первую лицензию на текилу в 1795 году. Это старейшая марка текилы."],
+"Patrón":[1989,"Patrón делают в высокогорьях Халиско только из голубой агавы. Каждую бутылку выдувают и нумеруют вручную."],
+"Gordon's":[1769,"Александр Гордон открыл винокурню в Лондоне в 1769 году. Gordon's — классический лондонский сухой джин."],
+"Hendrick's":[1999,"Джин появился в 1999 году. Его знаменитые ноты — огурец и роза, которые добавляют уже после перегонки."],
+"Bombay Sapphire":[1987,"Синюю бутылку выпустили в 1987 году. Десять трав и специй не кладут в спирт, а настаивают на его парах."],
+"Bacardi":[1862,"Факундо Бакарди основал компанию в Сантьяго-де-Куба в 1862 году. Летучая мышь на этикетке жила под крышей первой винокурни."],
+"Baileys":[1974,"Ирландский сливочный ликёр появился в 1974 году: ирландский виски и свежие сливки."],
+"Aperol":[1919,"Братья Барбьери представили Aperol в Падуе в 1919 году. Сегодня он известен по коктейлю Aperol Spritz."],
+"Peroni":[1846,"Пивоварня Peroni появилась в 1846 году и позже переехала в Рим."],
+"Corona":[1925,"Корону начали варить в Мехико в 1925 году. Пьют её прямо из бутылки с долькой лайма."],
+"Stella Artois":[1926,"Пиво сварили в Лёвене в 1926 году как рождественское. Пивоваренная традиция города восходит к 1366 году."],
+"Heineken":[1864,"Герард Адриан Хейнекен купил пивоварню в Амстердаме в 1864 году."],
+"Carlsberg":[1847,"Якоб Якобсен основал пивоварню в Копенгагене в 1847 году и назвал её в честь сына Карла."],
+"Amstel":[1870,"Пивоварня открылась в Амстердаме в 1870 году и названа по реке Амстел."],
+"Budweiser":[1876,"Американский лагер варят с 1876 года, рецепт вдохновлён чешским городом Будейовице."]
+};
+// img, категория, дом, название, объём, цена
+const RAW=[
+[43,"champ","Louis Roederer","Cristal","",2600],[39,"champ","Dom Pérignon","Brut","",2400],[40,"champ","Dom Pérignon","Rosé","",3400],[41,"champ","Krug","Grande Cuvée","",3800],[42,"champ","Krug","Rosé","",4500],[45,"champ","Ruinart","Blanc de Blancs","",1600],[46,"champ","Ruinart","Brut","",1500],[44,"champ","Laurent-Perrier","Brut","",500],[34,"champ","Moët & Chandon","Brut","",450],[35,"champ","Moët & Chandon","Rosé","",650],[36,"champ","Moët & Chandon","Ice Impérial","",650],[37,"champ","Veuve Clicquot","Brut","",500],[38,"champ","Veuve Clicquot","Rosé","",800],[32,"champ","Henkell","Trocken","",200],[33,"champ","Martini","Asti","",200],
+[29,"wine","Bottega","Prosecco","",220],[30,"wine","Martini","Prosecco","",220],[24,"wine","La Grand","Красное","",350],[25,"wine","Shiraz Cabernet","Красное","",150],[26,"wine","Merlot","Красное","",200],[27,"wine","Valpolicella","Красное","",210],[28,"wine","Chablis","Белое","",350],[21,"wine","Chardonnay","Белое","",150],[23,"wine","Pinot Grigio","Белое","",210],[22,"wine","Sauvignon Blanc","Белое","",200],
+[31,"rose","Mateus","Rosé","",150],
+[99,"cognac","Hennessy","X.O","0,7 л",1800],[97,"cognac","Hennessy","V.S.O.P","1 л",550],[98,"cognac","Hennessy","V.S.O.P","0,7 л",500],[95,"cognac","Hennessy","V.S","1 л",420],[96,"cognac","Hennessy","V.S","0,7 л",370],
+[72,"whisky","Chivas Regal","25 Years","1 л",2600],[80,"whisky","The Macallan","18 Years","0,7 л",2300],[71,"whisky","Chivas Regal","21 Years","1 л",1600],[68,"whisky","Johnnie Walker","Blue Label","0,7 л",1350],[70,"whisky","Chivas Regal","18 Years","1 л",650],[67,"whisky","Johnnie Walker","Gold Label","1 л",550],[79,"whisky","The Macallan","Single Malt","0,7 л",550],[66,"whisky","Johnnie Walker","Double Black","1 л",450],[78,"whisky","Glenfiddich","Single Malt","1 л",350],[74,"whisky","Jack Daniel's","Honey","1 л",310],[73,"whisky","Jack Daniel's","Old No.7","1 л",260],[65,"whisky","Johnnie Walker","Black Label","1 л",250],[69,"whisky","Chivas Regal","12 Years","1 л",250],[77,"whisky","Jameson","Irish Whiskey","1 л",250],[76,"whisky","Ballantine's","Finest","1 л",220],[81,"whisky","Jim Beam","Bourbon","1 л",220],[75,"whisky","J&B","Rare","1 л",200],[64,"whisky","Johnnie Walker","Red Label","1 л",170],
+[20,"vodka","Beluga","Noble","1 л",420],[18,"vodka","Belvedere","Pure","",400],[19,"vodka","Cîroc","Original","1 л",400],[17,"vodka","Grey Goose","Original","1 л",360],[16,"vodka","Skyy","Vodka","1 л",240],[15,"vodka","Русский Стандарт","Original","1 л",200],[14,"vodka","Smirnoff","No.21","1 л",160],[13,"vodka","Stolichnaya","Vodka","1 л",150],[12,"vodka","Absolut","Blue","",140],
+[87,"tequila","Don Julio","1942","1 л",2200],[85,"tequila","Patrón","Gold","1 л",550],[86,"tequila","Patrón","Silver","1 л",450],[84,"tequila","Patrón","XO Café","1 л",350],[83,"tequila","Jose Cuervo","Especial","1 л",250],[82,"tequila","El Charro","Tequila","0,7 л",150],
+[90,"gin","Hendrick's","Gin","1 л",310],[89,"gin","Bombay Sapphire","London Dry","1 л",250],[88,"gin","Gordon's","London Dry","1 л",220],
+[94,"rum","Bacardi","Carta Blanca","1 л",220],[93,"rum","Captain Morgan","Black","1 л",210],[92,"rum","Captain Morgan","Gold","1 л",210],
+[48,"liqueur","Baileys","Original","",250],[51,"liqueur","Jägermeister","Herbal","",250],[50,"liqueur","Aperol","Aperitivo","",230],[49,"liqueur","Martini","Bianco","",210],[47,"liqueur","Malibu","Coconut","",200],
+[91,"absinthe","Absinthe","Classic","1 л",280],
+[62,"beer","Hoegaarden","Witbier","24 × 0,33 л",400],[63,"beer","Peroni","Nastro Azzurro","24 × 0,33 л",400],[61,"beer","Corona","Extra","24 × 0,33 л",350],[54,"beer","Amstel","Lager","24 × 0,33 л",330],[55,"beer","Stella Artois","Lager","12 × 0,33 л",330],[56,"beer","Strongbow","Cider","12 × 0,33 л",330],[58,"beer","Carlsberg","Pilsner","24 × 0,5 л",280],[59,"beer","Red Horse","Strong","24 × 0,5 л",270],[60,"beer","Budweiser","Lager","24 × 0,33 л",250],[57,"beer","Heineken","Lager","12 × 0,33 л",240],
+[53,"breezer","Bacardi","Breezer","24 шт.",350],[52,"breezer","Smirnoff","Ice","24 шт.",350]
+];
+const EXT={13:"webp",55:"webp",78:"webp",79:"webp",48:"webp",82:"png",88:"png",91:"png",95:"png",96:"png"};
+const HITS=[15,61,55,29,34,37,98,69];
+const P=RAW.map(([n,cat,house,name,vol,price])=>{const h=H[house]||[];const [color,shape]=LOOK[cat];return {id:"p"+n,img:IMG+n+"m."+(EXT[n]||"jpg"),cat,house,name,meta:vol,price,color,shape,year:h[0]||null,story:h[1]||"",taste:"",tag:HITS.includes(n)?"Хит":""}});
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -407,11 +446,11 @@ function bottle(p,w=64){
   <rect x="${fx}" y="${foilH-2}" width="${fw}" height="2" fill="#000" opacity=".3"/>
   <path d="${path}" fill="none" stroke="#000" stroke-opacity=".5" stroke-width=".6"/></svg>`;
 }
-const pic=(p,w)=>PHOTOS.includes(p.id)?`<img src="img/${p.id}.jpg" alt="${esc(p.house+" "+p.name)}">`:bottle(p,w);
+const pic=(p,w)=>`<img src="${p.img}" alt="${esc(p.house+" "+p.name)}" loading="lazy" onerror="const q=this.parentNode;q.classList.remove('ph');this.outerHTML=this.dataset.fb" data-fb="${esc(bottle(p,w))}">`;
 
 // Сцена в шапке
 {
-  const set=[["n2",180,250],["w1",470,270],["c1",330,400]];
+  const set=[["p98",180,250],["p26",470,270],["p34",330,400]];
   $("heroArt").innerHTML=`<defs><radialGradient id="glow"><stop offset="0" stop-color="#ffd9a8" stop-opacity=".35"/><stop offset="1" stop-color="#ffd9a8" stop-opacity="0"/></radialGradient><linearGradient id="tbl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0510"/><stop offset="1" stop-color="#16020a"/></linearGradient></defs>
   <path d="M290 0h80l150 484H140Z" fill="#f3dfae" opacity=".06"/><ellipse cx="330" cy="330" rx="260" ry="220" fill="url(#glow)"/>
   <rect x="0" y="484" width="640" height="76" fill="url(#tbl)"/><rect x="0" y="482" width="640" height="2" fill="#b39062" opacity=".7"/>`+
@@ -437,12 +476,12 @@ const buy=p=>cart[p.id]?qtyCtl(p.id):`<button class="add" data-inc="${p.id}">В 
 function renderGrid(){
   const t=q.trim().toLowerCase();
   const list=P.filter(p=>(cat=="all"||p.cat==cat)&&(!t||[p.house,p.name,p.meta,p.taste,cats.find(c=>c[0]==p.cat)[1]].join(" ").toLowerCase().includes(t)));
-  $("grid").innerHTML=list.length?list.map(p=>`<article class="card" data-open="${p.id}" tabindex="0" aria-label="${esc(p.house+" "+p.name)}"><div class="pic">${p.year?`<span class="year">с ${p.year}</span>`:""}${p.tag?`<span class="tag">${p.tag}</span>`:""}${pic(p)}</div><div class="house">${esc(p.house)} · ${esc(p.meta.split(" · ")[0])}</div><h3>${esc(p.name)}</h3><div class="row"><span class="price">${p.price} <small>AED</small></span>${buy(p)}</div></article>`).join(""):`<div class="empty">Ничего не нашлось. Попробуйте другое слово.</div>`;
+  $("grid").innerHTML=list.length?list.map(p=>`<article class="card" data-open="${p.id}" tabindex="0" aria-label="${esc(p.house+" "+p.name)}"><div class="pic ph">${p.year?`<span class="year">с ${p.year}</span>`:""}${p.tag?`<span class="tag">${p.tag}</span>`:""}${pic(p)}</div><div class="house">${esc(p.house)}${p.meta?" · "+esc(p.meta):""}</div><h3>${esc(p.name)}</h3><div class="row"><span class="price">${p.price} <small>AED</small></span>${buy(p)}</div></article>`).join(""):`<div class="empty">Ничего не нашлось. Попробуйте другое слово.</div>`;
 }
 let openId=null;
 function renderSheet(){
   const p=byId[openId];if(!p)return;
-  $("sheetIn").innerHTML=`<button class="x" id="closeSheet" aria-label="Закрыть">×</button><div class="pic">${pic(p,150)}</div><div class="txt"><div class="house">${esc(p.house)}${p.year?" · с "+p.year+" года":""}</div><h3>${esc(p.name)}</h3><div class="meta">${esc(p.meta)}</div><p class="story">${esc(p.story)}</p><dl><dt>Во вкусе</dt><dd>${esc(p.taste)}</dd><dt>Категория</dt><dd>${cats.find(c=>c[0]==p.cat)[1]}</dd></dl><div class="row"><span class="price">${p.price} <small>AED</small></span>${buy(p)}</div></div>`;
+  $("sheetIn").innerHTML=`<button class="x" id="closeSheet" aria-label="Закрыть">×</button><div class="pic ph">${pic(p,150)}</div><div class="txt"><div class="house">${esc(p.house)}${p.year?" · с "+p.year+" года":""}</div><h3>${esc(p.name)}</h3><div class="meta">${esc(p.meta)}</div>${p.story?`<p class="story">${esc(p.story)}</p>`:"<p></p>"}<dl>${p.meta?`<dt>Объём</dt><dd>${esc(p.meta)}</dd>`:""}<dt>Категория</dt><dd>${cats.find(c=>c[0]==p.cat)[1]}</dd></dl><div class="row"><span class="price">${p.price} <small>AED</small></span>${buy(p)}</div></div>`;
 }
 const total=()=>Object.entries(cart).reduce((s,[k,n])=>s+byId[k].price*n,0);
 function renderCart(){
@@ -451,8 +490,8 @@ function renderCart(){
   $("lines").innerHTML=items.length?items.map(([k,n])=>{const p=byId[k];return `<div class="line">${bottle(p,32)}<div>${esc(p.house+" "+p.name)}<small>${p.price} AED × ${n} = ${p.price*n} AED</small></div>${qtyCtl(k)}</div>`}).join(""):`<p class="msg" style="padding:20px 0">Корзина пуста. Выберите напитки в каталоге.</p>`;
   $("sum").textContent=fmt(total());
 }
-const SPOT="n2";
-function renderSpot(){const p=byId[SPOT];$("spotPic").innerHTML=bottle(p,120);$("spotName").innerHTML=`${esc(p.house)} <em>${esc(p.name)}</em>`;$("spotStory").textContent=p.story+" Во вкусе: "+p.taste.toLowerCase()+".";$("spotBuy").innerHTML=`<span class="price">${p.price} <small>AED</small></span>${buy(p)}<button class="ghost" data-open-btn="${p.id}">Подробнее</button>`}
+const SPOT="p39";
+function renderSpot(){const p=byId[SPOT];$("spotPic").innerHTML=pic(p,120);$("spotPic").classList.add("ph");$("spotName").innerHTML=`${esc(p.house)} <em>${esc(p.name)}</em>`;$("spotStory").textContent=p.story;$("spotBuy").innerHTML=`<span class="price">${p.price} <small>AED</small></span>${buy(p)}<button class="ghost" data-open-btn="${p.id}">Подробнее</button>`}
 function all(){save();renderGrid();renderCart();renderSpot();if(openId)renderSheet()}
 
 const sheet=v=>{$("sheet").classList.toggle("on",!!v);$("veil").classList.toggle("on",!!v||$("drawer").classList.contains("on"));if(v){openId=v;renderSheet();$("closeSheet").focus()}else openId=null};
@@ -479,7 +518,7 @@ $("closeCart").onclick=()=>drawer(false);
 $("veil").onclick=()=>{sheet(null);drawer(false)};
 
 function orderText(){
-  const lines=Object.entries(cart).map(([k,n])=>`• ${byId[k].house} ${byId[k].name} — ${n} шт. × ${byId[k].price} = ${byId[k].price*n} AED`);
+  const lines=Object.entries(cart).map(([k,n])=>`• ${byId[k].house} ${byId[k].name}${byId[k].meta?" ("+byId[k].meta+")":""} — ${n} шт. × ${byId[k].price} = ${byId[k].price*n} AED`);
   return `Заказ THE DRINKS HOUSE\n${lines.join("\n")}\nИтого: ${fmt(total())}\n\nИмя: ${$("fName").value}\nТелефон: ${$("fPhone").value}\nАдрес: ${$("fAddr").value}\nОплата: ${$("fPay").value}`+($("fNote").value?`\nКомментарий: ${$("fNote").value}`:"");
 }
 function check(){
