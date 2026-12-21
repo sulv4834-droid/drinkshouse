@@ -8,18 +8,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0a0b);--paper:light-dark(#f5f2f1,#171112);--ink:light-dark(#1a1214,#f6efef);--soft:light-dark(#6f6366,#b5a7aa);--line:light-dark(#e6dfdf,#2c2224);--wine:#5c0a20;--wine2:#7d1430;--brass:#b39062;--on:#f7ecee}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0c0507;--paper:#150a0d;--ink:#f4ebe4;--soft:#b3a09b;--line:#2b181c;--wine:#3e0613;--wine2:#9a2242;--brass:#cfae74;--on:#f4ebe4}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0}
-h2{font-size:clamp(36px,5.4vw,52px)}
+h2{font-size:clamp(40px,6vw,64px);font-weight:500}
+h2 em{color:var(--brass)}
+.kick{display:block;color:var(--brass);font-size:14px;letter-spacing:.08em;margin-bottom:14px}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 button,input,select,textarea{font:inherit;font-size:16px}
 button{cursor:pointer;min-height:46px;border-radius:0;border:0;letter-spacing:.02em}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
-.btn{background:var(--brass);color:#1a1214;font-weight:600;padding:0 26px}
+.btn{background:linear-gradient(135deg,#e6cc95,#b8904f);color:#1a0b0e;font-weight:700;padding:0 28px;box-shadow:0 10px 30px #cfae7433}
 .btn.dark{background:var(--wine);color:var(--on)}
 .ghost{background:transparent;color:inherit;border:1px solid currentColor;padding:0 24px}
 .scroll{overflow-x:auto;scrollbar-width:none}
@@ -30,14 +31,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <body>
 
 <style>
-header{position:sticky;top:0;z-index:20;background:var(--wine);color:var(--on);border-bottom:1px solid #ffffff1a}
+header{position:sticky;top:0;z-index:20;background:#0c0507d9;backdrop-filter:blur(12px);color:var(--on);border-bottom:1px solid #cfae7426}
 header .wrap{display:flex;align-items:center;gap:22px;height:70px}
 .logo{font-family:"Cormorant Garamond",serif;font-size:25px;font-weight:600;letter-spacing:.14em;text-decoration:none;white-space:nowrap;color:#fff}
 .logo i{color:var(--brass);font-style:normal}
 header nav{display:flex;gap:26px;margin-left:auto}
-header nav a{text-decoration:none;font-size:15px;color:#ead3d8}
+header nav a{text-decoration:none;font-size:15px;color:#cdbab4}
 header nav a:hover{color:#fff}
-.cartBtn{background:transparent;color:#fff;border:1px solid #ffffff55;padding:0 16px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.cartBtn{background:transparent;color:#fff;border:1px solid #cfae7466;padding:0 16px;display:flex;align-items:center;gap:10px;white-space:nowrap}
 .cartBtn span{background:var(--brass);color:#1a1214;border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;font-weight:700;padding:0 6px}
 @media(max-width:820px){header nav{display:none}.cartBtn{margin-left:auto}.logo{font-size:18px;letter-spacing:.08em}.cartBtn{padding:0 10px}}
 </style>
@@ -50,27 +51,30 @@ header nav a:hover{color:#fff}
 </header>
 
 <style>
-.hero{background:radial-gradient(120% 90% at 75% 40%,#8a1a38 0%,#5c0a20 45%,#2c0510 100%);color:var(--on);overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:center;min-height:min(78vh,640px)}
+.hero{background:radial-gradient(60% 70% at 72% 30%,#5a0d22 0%,#2a0610 45%,#0c0507 85%);color:var(--on);overflow:hidden;position:relative}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,#cfae74,transparent)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:center;min-height:min(92vh,760px)}
 .hero small{display:block;color:var(--brass);font-size:15px;margin-bottom:18px}
-.hero h1{font-size:clamp(50px,8.4vw,98px);color:#fff}
+.hero h1{font-size:clamp(54px,9vw,112px);color:#fff;font-weight:500}
 .hero h1 em{color:var(--brass)}
-.hero p{font-size:18px;color:#e9cdd4;max-width:28em;margin:22px 0 30px}
+.hero p{font-size:18px;color:#cdb8b2;max-width:28em;margin:22px 0 30px}
 .hero .acts{display:flex;gap:12px;flex-wrap:wrap}
 .hero .ghost{color:#fff;border-color:#ffffff66}
-.stage{height:clamp(320px,46vw,560px)}
+.stage{height:clamp(360px,52vw,640px);position:relative}
+.bub{position:absolute;bottom:30%;width:4px;height:4px;border-radius:50%;background:#f3dfae;opacity:0;animation:rise 6s linear infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.8}100%{transform:translateY(-260px);opacity:0}}
 .stage svg{width:100%;height:100%;display:block}
 @media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:44px}.stage{height:330px;margin-top:-10px}}
 </style>
 <section class="hero" id="top">
   <div class="wrap">
     <div>
-      <small>Винный дом с доставкой по Дубаю</small>
+      <small>Частный погреб · доставка по Дубаю</small>
       <h1>Великие напитки <em>с историей</em></h1>
       <p>Шампанское, вина, коньяки и виски от домов, которым больше века. Привезём к ужину, празднику или в подарок.</p>
       <div class="acts"><a href="#catalog"><button class="btn">Выбрать напиток</button></a><a href="#house"><button class="ghost">О доме</button></a></div>
     </div>
-    <div class="stage"><svg id="heroArt" viewBox="0 0 640 560" role="img" aria-label="Бутылки шампанского, вина и коньяка"></svg></div>
+    <div class="stage" id="stage"><svg id="heroArt" viewBox="0 0 640 560" role="img" aria-label="Бутылки шампанского, вина и коньяка"></svg></div>
   </div>
 </section>
 
@@ -81,6 +85,13 @@ header nav a:hover{color:#fff}
 .marks span{color:var(--soft);font-size:14px}
 @media(max-width:820px){.marks .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<style>
+.ticker{border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0}
+.ticker div{display:inline-block;animation:tick 40s linear infinite;font-family:"Cormorant Garamond",serif;font-size:26px;color:#8d7671}
+.ticker span{margin:0 22px}.ticker i{color:var(--brass);font-style:normal}
+@keyframes tick{to{transform:translateX(-50%)}}
+</style>
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
 <section class="marks"><div class="wrap">
   <div><b>Дома с 1724 года</b><span>в нашей подборке</span></div>
   <div><b>По всему Дубаю</b><span>доставка курьером</span></div>
@@ -91,41 +102,58 @@ header nav a:hover{color:#fff}
 <style>
 #catalog{padding:70px 0 20px}
 .cathead{display:flex;flex-wrap:wrap;gap:18px;align-items:end;justify-content:space-between;margin-bottom:22px}
-.search{flex:1 1 260px;max-width:360px;height:48px;border:0;border-bottom:1px solid var(--ink);background:transparent;color:var(--ink);padding:0 2px}
+.search{flex:1 1 260px;max-width:360px;height:48px;border:0;border-bottom:1px solid #cfae7466;background:transparent;color:var(--ink);padding:0 2px}
 .chips{display:flex;gap:6px;margin-bottom:30px;border-bottom:1px solid var(--line)}
 .chip{flex:none;background:transparent;color:var(--soft);padding:0 14px;border-bottom:2px solid transparent;margin-bottom:-1px}
-.chip[aria-pressed=true]{color:var(--ink);border-color:var(--wine2);font-weight:600}
+.chip[aria-pressed=true]{color:var(--brass);border-color:var(--brass);font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:34px 22px}
 .card{display:flex;flex-direction:column;cursor:pointer}
-.pic{aspect-ratio:4/5;background:var(--paper);display:grid;place-items:center;position:relative;overflow:hidden}
-.pic svg{height:84%;transition:transform .4s}
+.pic{aspect-ratio:4/5;background:radial-gradient(60% 50% at 50% 35%,#3a1218 0%,#170a0d 65%,#100608 100%);display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid var(--line);transition:border-color .3s}
+.pic::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(#ffffff08,#0000);border-top:1px solid #cfae7422}
+.card:hover .pic{border-color:#cfae7480}
+.pic svg{height:80%;transition:transform .4s;filter:drop-shadow(0 18px 22px #000c)}
 .pic img{width:100%;height:100%;object-fit:contain;padding:8%}
 .card:hover .pic svg{transform:translateY(-6px)}
 .pic .year{position:absolute;top:12px;left:14px;font-size:12px;color:var(--soft)}
-.pic .tag{position:absolute;top:12px;right:12px;background:var(--wine);color:var(--on);font-size:12px;padding:3px 9px}
+.pic .tag{position:absolute;top:12px;right:12px;border:1px solid var(--brass);color:var(--brass);font-size:12px;padding:2px 9px}
 .card .house{font-size:13px;color:var(--soft);margin-top:14px}
 .card h3{font-size:24px;margin-top:2px}
 .card .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 .price{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600}
 .price small{font-family:Manrope,sans-serif;font-size:13px;font-weight:500;color:var(--soft)}
-.add{background:transparent;color:var(--ink);border:1px solid var(--ink);padding:0 14px;min-height:42px;font-size:14px}
-.add:hover{background:var(--ink);color:var(--bg)}
-.qty{display:flex;align-items:center;border:1px solid var(--ink)}
+.add{background:transparent;color:var(--brass);border:1px solid #cfae7499;padding:0 14px;min-height:42px;font-size:14px}
+.add:hover{background:var(--brass);color:#1a0b0e}
+.qty{display:flex;align-items:center;border:1px solid #cfae7499}
 .qty button{width:38px;min-height:40px;background:transparent;color:var(--ink);font-size:18px}
 .qty b{min-width:24px;text-align:center;font-weight:600}
 .empty{padding:40px 0;color:var(--soft)}
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}.card h3{font-size:20px}.card .row{flex-wrap:wrap}.add{width:100%}.price{font-size:22px}}
 .note{font-size:13px;color:var(--soft);margin:26px 0 0}
 </style>
+<style>
+#spot{padding:90px 0 20px}
+#spot .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:center}
+.spotpic{aspect-ratio:1;background:radial-gradient(50% 55% at 50% 38%,#5a1a10 0%,#1d0a0b 60%,#0c0507 100%);display:grid;place-items:center;position:relative;border:1px solid var(--line)}
+.spotpic::before{content:"";position:absolute;top:0;left:30%;width:40%;height:75%;background:linear-gradient(#f3dfae22,transparent);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}
+.spotpic svg{height:78%;position:relative;filter:drop-shadow(0 30px 40px #000)}
+#spot p{color:var(--soft);font-size:17px}
+#spot .price{font-size:38px}
+@media(max-width:820px){#spot .wrap{grid-template-columns:minmax(0,1fr);gap:28px}}
+</style>
+<section id="spot"><div class="wrap">
+  <div class="spotpic" id="spotPic"></div>
+  <div><span class="kick">Бутылка вечера</span><h2 id="spotName"></h2><p id="spotStory"></p><div class="row" id="spotBuy" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:24px"></div></div>
+</div></section>
+
 <section id="catalog"><div class="wrap">
-  <div class="cathead"><div><h2>Погреб</h2><p class="lead" style="margin:10px 0 0">Нажмите на бутылку, чтобы прочитать её историю.</p></div><input id="q" class="search" type="search" placeholder="Поиск: Moët, коньяк, розовое…" aria-label="Поиск по каталогу"></div>
+  <div class="cathead"><div><span class="kick">Коллекция</span><h2>Наш <em>погреб</em></h2><p class="lead" style="margin:10px 0 0">Нажмите на бутылку, чтобы прочитать её историю.</p></div><input id="q" class="search" type="search" placeholder="Поиск: Moët, коньяк, розовое…" aria-label="Поиск по каталогу"></div>
   <div class="chips scroll" id="chips"></div>
   <div class="grid" id="grid"></div>
   <p class="note">Цены указаны для примера, вместо фотографий пока рисунки бутылок.</p>
 </div></section>
 
 <style>
-#house{background:var(--wine);color:var(--on);margin-top:70px;padding:80px 0}
+#house{background:radial-gradient(70% 90% at 20% 30%,#3e0613,#160609 80%);border-top:1px solid #cfae7433;border-bottom:1px solid #cfae7433;color:var(--on);margin-top:70px;padding:80px 0}
 #house .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:center}
 #house h2{color:#fff}
 #house p{color:#e6c8cf;font-size:17px}
@@ -147,7 +175,7 @@ header nav a:hover{color:#fff}
 <style>
 #how{padding:80px 0 10px}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:30px}
-.step b{display:block;font-family:"Cormorant Garamond",serif;font-size:52px;font-weight:500;color:var(--wine2);line-height:1}
+.step b{display:block;font-family:"Cormorant Garamond",serif;font-size:52px;font-weight:500;color:var(--brass);line-height:1}
 .step p{margin:8px 0 0;color:var(--soft)}
 @media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
@@ -164,7 +192,7 @@ header nav a:hover{color:#fff}
 <style>
 #delivery,#contacts{padding:70px 0 10px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:26px}
-.box{background:var(--paper);padding:28px}
+.box{background:var(--paper);padding:28px;border:1px solid var(--line)}
 .box h3{font-size:30px;margin-bottom:10px}
 .box ul{margin:0;padding-left:18px}
 .box li{margin:8px 0}
@@ -203,7 +231,7 @@ header nav a:hover{color:#fff}
 </div></section>
 
 <style>
-footer{background:#1a0710;color:#bfa3aa;margin-top:80px;padding:34px 0;font-size:14px}
+footer{background:#080304;border-top:1px solid #cfae7433;color:#bfa3aa;margin-top:80px;padding:34px 0;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;align-items:center}
 </style>
 <footer><div class="wrap"><span class="logo">THE DRINKS <i>HOUSE</i></span><span>Доставка напитков по Дубаю · Только 21+</span></div></footer>
@@ -243,7 +271,7 @@ form input,form select,form textarea{width:100%;min-height:46px;border:1px solid
     </form>
   </div>
   <div class="dfoot">
-    <button class="btn dark" id="send">Отправить заказ в WhatsApp</button>
+    <button class="btn" id="send">Отправить заказ в WhatsApp</button>
     <button class="ghost" id="copy">Скопировать текст заказа</button>
     <p class="msg" id="msg"></p>
   </div>
@@ -252,8 +280,8 @@ form input,form select,form textarea{width:100%;min-height:46px;border:1px solid
 <style>
 .sheet{position:fixed;inset:0;z-index:55;display:none;place-items:center;padding:16px}
 .sheet.on{display:grid}
-.sheet .in{background:var(--bg);width:min(920px,100%);max-height:92vh;overflow:auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);position:relative}
-.sheet .pic{aspect-ratio:auto;min-height:100%}
+.sheet .in{background:var(--bg);border:1px solid #cfae7433;width:min(920px,100%);max-height:92vh;overflow:auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);position:relative}
+.sheet .pic{aspect-ratio:auto;min-height:100%;border:0}
 .sheet .pic svg{height:min(70vh,520px)}
 .sheet .txt{padding:34px 32px}
 .sheet .x{position:absolute;top:6px;right:6px;z-index:2}
@@ -270,7 +298,7 @@ form input,form select,form textarea{width:100%;min-height:46px;border:1px solid
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="О напитке"><div class="in" id="sheetIn"></div></div>
 
 <style>
-.gate{position:fixed;inset:0;z-index:60;background:radial-gradient(120% 90% at 50% 30%,#7a1530,#2c0510);color:#fff;display:grid;place-items:center;padding:20px;text-align:center}
+.gate{position:fixed;inset:0;z-index:60;background:radial-gradient(70% 60% at 50% 25%,#4a0a1a,#0c0507 80%);color:#fff;display:grid;place-items:center;padding:20px;text-align:center}
 .gate[hidden]{display:none}
 .gate h2{font-size:clamp(44px,8vw,72px);margin-top:28px}
 .gate p{color:#e6c8cf;max-width:26em;margin:16px auto 28px}
@@ -341,7 +369,7 @@ function bottle(p,w=64){
   const lab=(p.house.length>12?p.house.split(" ").pop():p.house).toUpperCase();
   return `<svg viewBox="0 0 64 186" width="${w}" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".3" stop-color="#fff" stop-opacity=".18"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient></defs>
   <path d="${S[p.shape]}" fill="${p.color}"/><path d="${S[p.shape]}" fill="url(#${g})"/>
-  <rect x="${p.shape=="champ"?22:24}" y="0" width="${p.shape=="champ"?20:16}" height="${foil}" fill="#b39062"/><rect x="${p.shape=="champ"?22:24}" y="${foil-4}" width="${p.shape=="champ"?20:16}" height="3" fill="#7d5f37"/>
+  <linearGradient id="f${g}" x1="0" x2="1"><stop offset="0" stop-color="#8a6a3a"/><stop offset=".45" stop-color="#f3dfae"/><stop offset="1" stop-color="#7a5a2c"/></linearGradient><rect x="${p.shape=="champ"?22:24}" y="0" width="${p.shape=="champ"?20:16}" height="${foil}" fill="url(#f${g})"/><rect x="${p.shape=="champ"?22:24}" y="${foil-4}" width="${p.shape=="champ"?20:16}" height="3" fill="#7d5f37"/>
   <rect x="${lx}" y="104" width="${lw}" height="46" fill="#fbf7f2"/><rect x="${lx+3}" y="107" width="${lw-6}" height="40" fill="none" stroke="#b39062" stroke-width=".7"/>
   <text x="32" y="124" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="${Math.min(7,(lw-8)/lab.length*1.9)}" font-weight="600" fill="#2a1215">${esc(lab)}</text>
   <rect x="${32-6}" y="130" width="12" height=".7" fill="#b39062"/><text x="32" y="140" text-anchor="middle" font-family="Manrope,sans-serif" font-size="3.6" fill="#7a6a6c">${p.year?"EST. "+p.year:esc(p.meta.split(",")[0].split(" ·")[0])}</text>
@@ -351,14 +379,18 @@ const pic=(p,w)=>PHOTOS.includes(p.id)?`<img src="img/${p.id}.jpg" alt="${esc(p.
 
 // Сцена в шапке
 {
-  const set=[["w1",150,300],["c1",250,240],["n2",360,300],["c2",470,260]];
+  const set=[["n2",180,250],["w1",470,270],["c1",330,400]];
   $("heroArt").innerHTML=`<defs><radialGradient id="glow"><stop offset="0" stop-color="#ffd9a8" stop-opacity=".35"/><stop offset="1" stop-color="#ffd9a8" stop-opacity="0"/></radialGradient><linearGradient id="tbl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0510"/><stop offset="1" stop-color="#16020a"/></linearGradient></defs>
-  <ellipse cx="330" cy="300" rx="300" ry="240" fill="url(#glow)"/>
+  <path d="M290 0h80l150 484H140Z" fill="#f3dfae" opacity=".06"/><ellipse cx="330" cy="330" rx="260" ry="220" fill="url(#glow)"/>
   <rect x="0" y="484" width="640" height="76" fill="url(#tbl)"/><rect x="0" y="482" width="640" height="2" fill="#b39062" opacity=".7"/>`+
-  set.map(([id,x,h])=>{const s=h/186*1.55;return `<g transform="translate(${x-32*s},${484-186*s}) scale(${s})">${bottle(byId[id]).replace(/<\/?svg[^>]*>/g,"")}</g><ellipse cx="${x}" cy="488" rx="${40*s}" ry="5" fill="#000" opacity=".35"/>`}).join("")+
-  `<g transform="translate(70,370)"><path d="M0 0h52c0 34-10 52-26 56v40h18v6H8v-6h18V56C10 52 0 34 0 0Z" fill="#ffffff22" stroke="#ffffff66" stroke-width="1.2"/><path d="M3 14h46c-2 22-10 36-23 38C13 50 5 36 3 14Z" fill="#7d1430" opacity=".9"/></g>`;
+  set.map(([id,x,h],i)=>{const s=h/186*1.55;return `<g transform="translate(${x-32*s},${484-186*s}) scale(${s})">${bottle(byId[id]).replace(/<\/?svg[^>]*>/g,"")}</g><ellipse cx="${x}" cy="488" rx="${40*s}" ry="5" fill="#000" opacity=".35"/>`}).join("")+
+  `<g transform="translate(520,370)"><path d="M0 0h52c0 34-10 52-26 56v40h18v6H8v-6h18V56C10 52 0 34 0 0Z" fill="#ffffff22" stroke="#ffffff66" stroke-width="1.2"/><path d="M3 14h46c-2 22-10 36-23 38C13 50 5 36 3 14Z" fill="#7d1430" opacity=".9"/></g>`;
 }
 
+// Лента домов
+{const t=P.filter(p=>p.year).map(p=>`<span>${esc(p.house)} <i>·</i> ${p.year}</span>`).join("");$("tick").innerHTML=t+t}
+// Пузырьки над шампанским
+{const st=$("stage");for(let i=0;i<14;i++){const b=document.createElement("span");b.className="bub";b.style.left=(48+Math.random()*8)+"%";b.style.animationDelay=(Math.random()*6)+"s";b.style.width=b.style.height=(2+Math.random()*3)+"px";st.append(b)}}
 // История домов
 $("timeline").innerHTML=P.filter(p=>p.year&&p.year<1900).sort((a,b)=>a.year-b.year).map(p=>`<div class="tl"><b>${p.year}</b><span><strong>${esc(p.house)}</strong>. ${esc(p.story.split(". ")[0])}.</span></div>`).join("");
 
@@ -387,7 +419,9 @@ function renderCart(){
   $("lines").innerHTML=items.length?items.map(([k,n])=>{const p=byId[k];return `<div class="line">${bottle(p,32)}<div>${esc(p.house+" "+p.name)}<small>${p.price} AED × ${n} = ${p.price*n} AED</small></div>${qtyCtl(k)}</div>`}).join(""):`<p class="msg" style="padding:20px 0">Корзина пуста. Выберите напитки в каталоге.</p>`;
   $("sum").textContent=fmt(total());
 }
-function all(){save();renderGrid();renderCart();if(openId)renderSheet()}
+const SPOT="n2";
+function renderSpot(){const p=byId[SPOT];$("spotPic").innerHTML=bottle(p,120);$("spotName").innerHTML=`${esc(p.house)} <em>${esc(p.name)}</em>`;$("spotStory").textContent=p.story+" Во вкусе: "+p.taste.toLowerCase()+".";$("spotBuy").innerHTML=`<span class="price">${p.price} <small>AED</small></span>${buy(p)}<button class="ghost" data-open-btn="${p.id}">Подробнее</button>`}
+function all(){save();renderGrid();renderCart();renderSpot();if(openId)renderSheet()}
 
 const sheet=v=>{$("sheet").classList.toggle("on",!!v);$("veil").classList.toggle("on",!!v||$("drawer").classList.contains("on"));if(v){openId=v;renderSheet();$("closeSheet").focus()}else openId=null};
 const drawer=v=>{$("drawer").classList.toggle("on",v);$("veil").classList.toggle("on",v)};
@@ -398,6 +432,7 @@ document.addEventListener("click",e=>{
     if(b.dataset.inc){cart[b.dataset.inc]=(cart[b.dataset.inc]||0)+1;all();return}
     if(b.dataset.dec){cart[b.dataset.dec]--;all();return}
     if(b.id=="closeSheet"){sheet(null);return}
+    if(b.dataset.openBtn){sheet(b.dataset.openBtn);return}
   }
   const c=e.target.closest("[data-open]");if(c)sheet(c.dataset.open);
   if(e.target.id=="sheet")sheet(null);
