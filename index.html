@@ -365,15 +365,47 @@ const S={
 };
 let gid=0;
 function bottle(p,w=64){
-  const g="g"+(gid++),wide=p.shape=="cognac",lx=wide?12:16,lw=wide?40:32,foil=p.shape=="champ"?44:14;
+  const g="g"+(gid++),k=p.shape,c=p.cat,path=S[k];
+  const clear=["vodka"].includes(c)||(c=="tequila"),wide=k=="cognac";
   const lab=(p.house.length>12?p.house.split(" ").pop():p.house).toUpperCase();
-  return `<svg viewBox="0 0 64 186" width="${w}" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".3" stop-color="#fff" stop-opacity=".18"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient></defs>
-  <path d="${S[p.shape]}" fill="${p.color}"/><path d="${S[p.shape]}" fill="url(#${g})"/>
-  <linearGradient id="f${g}" x1="0" x2="1"><stop offset="0" stop-color="#8a6a3a"/><stop offset=".45" stop-color="#f3dfae"/><stop offset="1" stop-color="#7a5a2c"/></linearGradient><rect x="${p.shape=="champ"?22:24}" y="0" width="${p.shape=="champ"?20:16}" height="${foil}" fill="url(#f${g})"/><rect x="${p.shape=="champ"?22:24}" y="${foil-4}" width="${p.shape=="champ"?20:16}" height="3" fill="#7d5f37"/>
-  <rect x="${lx}" y="104" width="${lw}" height="46" fill="#fbf7f2"/><rect x="${lx+3}" y="107" width="${lw-6}" height="40" fill="none" stroke="#b39062" stroke-width=".7"/>
-  <text x="32" y="124" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="${Math.min(7,(lw-8)/lab.length*1.9)}" font-weight="600" fill="#2a1215">${esc(lab)}</text>
-  <rect x="${32-6}" y="130" width="12" height=".7" fill="#b39062"/><text x="32" y="140" text-anchor="middle" font-family="Manrope,sans-serif" font-size="3.6" fill="#7a6a6c">${p.year?"EST. "+p.year:esc(p.meta.split(",")[0].split(" ·")[0])}</text>
-  <path d="M19 52v44" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/></svg>`;
+  const fs=(txt,width,max)=>Math.min(max,width/txt.length*1.75);
+  const sub={champ:"CHAMPAGNE",wine:"VIN",cognac:"COGNAC",whisky:"WHISKY",vodka:"VODKA",tequila:"TEQUILA",gin:"GIN",rum:"RUM",beer:"LAGER"}[c];
+  const foilH=k=="champ"?46:k=="beer"?10:16, fx=k=="champ"?22:k=="cognac"?26:k=="vodka"||k=="beer"?26:24, fw=k=="champ"?20:k=="cognac"||k=="vodka"||k=="beer"?12:16;
+  let label="";
+  const T=(y,txt,size,fill="#22110f",fam="Cormorant Garamond,serif",wt=600)=>`<text x="32" y="${y}" text-anchor="middle" font-family="${fam}" font-size="${size}" font-weight="${wt}" fill="${fill}" letter-spacing=".3">${esc(txt)}</text>`;
+  const yr=p.year?"EST. "+p.year:esc(p.meta.split(",")[0].split(" ·")[0]).toUpperCase();
+  if(k=="champ"){
+    label=`<path d="M10 104q22-12 44 0v44H10Z" fill="#f6efe2"/><path d="M13 107q19-10 38 0v38H13Z" fill="none" stroke="url(#f${g})" stroke-width=".8"/>
+    ${T(124,lab,fs(lab,34,6.4))}<rect x="24" y="128" width="16" height=".6" fill="#b8904f"/>${T(136,sub,3.2,"#7a6a60","Manrope,sans-serif",600)}${T(142,yr,2.8,"#9a8a80","Manrope,sans-serif",500)}
+    <rect x="22" y="56" width="20" height="9" fill="#f6efe2"/><rect x="22" y="58" width="20" height=".5" fill="#b8904f"/><rect x="22" y="63" width="20" height=".5" fill="#b8904f"/>`;
+  }else if(k=="wine"){
+    label=`<rect x="13" y="100" width="38" height="50" fill="#f4ede0"/><rect x="16" y="103" width="32" height="44" fill="none" stroke="#2a1512" stroke-width=".4"/>
+    <circle cx="32" cy="113" r="4" fill="none" stroke="#b8904f" stroke-width=".6"/>${T(126,lab,fs(lab,30,6))}${T(133,esc(p.name).toUpperCase().slice(0,20),2.6,"#6d5a52","Manrope,sans-serif",500)}${T(142,yr,2.6,"#8f7d74","Manrope,sans-serif",500)}`;
+  }else if(k=="cognac"){
+    label=`<ellipse cx="32" cy="126" rx="21" ry="17" fill="#f3e8d2"/><ellipse cx="32" cy="126" rx="18.5" ry="14.5" fill="none" stroke="url(#f${g})" stroke-width=".9"/>
+    ${T(124,lab,fs(lab,30,6.2))}${T(131,sub,3,"#7a6a60","Manrope,sans-serif",700)}${T(137,yr,2.6,"#9a8a80","Manrope,sans-serif",500)}<path d="M22 76h20v10H22Z" fill="#20110d" opacity=".85"/>${T(83,(p.name).toUpperCase().slice(0,10),3,"#d8b77c","Manrope,sans-serif",700)}`;
+  }else if(k=="whisky"||k=="square"){
+    label=`<rect x="10" y="96" width="44" height="56" fill="#efe3c8"/><rect x="10" y="104" width="44" height="12" fill="#1c1210"/>
+    ${T(113,lab,fs(lab,38,6.4),"#e9cf98")}${T(128,esc(p.name).toUpperCase().slice(0,18),3.2,"#3a2a22","Manrope,sans-serif",700)}<rect x="22" y="132" width="20" height=".6" fill="#8a6a3a"/>${T(141,yr,2.8,"#6d5a52","Manrope,sans-serif",500)}`;
+  }else if(k=="vodka"){
+    label=`<rect x="16" y="92" width="32" height="60" fill="#ffffff" opacity=".18"/>${T(116,lab,fs(lab,30,6),"#1d2a36")}<rect x="24" y="121" width="16" height=".6" fill="#8aa0b2"/>${T(130,sub,3.2,"#33465a","Manrope,sans-serif",700)}${T(138,yr,2.6,"#4d6276","Manrope,sans-serif",500)}`;
+  }else{
+    label=`<ellipse cx="32" cy="128" rx="15" ry="20" fill="#f6efe2"/><ellipse cx="32" cy="128" rx="12.5" ry="17.5" fill="none" stroke="#b8904f" stroke-width=".7"/>${T(127,lab,fs(lab,22,5.2))}${T(134,sub,2.8,"#7a6a60","Manrope,sans-serif",700)}<rect x="25" y="54" width="14" height="8" rx="1" fill="#f6efe2"/>`;
+  }
+  return `<svg viewBox="0 0 64 186" width="${w}" aria-hidden="true"><defs>
+  <linearGradient id="${g}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".18" stop-color="#000" stop-opacity=".1"/><stop offset=".32" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset=".82" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
+  <linearGradient id="v${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".08"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+  <linearGradient id="f${g}" x1="0" x2="1"><stop offset="0" stop-color="#6e5230"/><stop offset=".35" stop-color="#f5e2b4"/><stop offset=".55" stop-color="#c9a66b"/><stop offset="1" stop-color="#5e4422"/></linearGradient>
+  <clipPath id="c${g}"><path d="${path}"/></clipPath></defs>
+  <path d="${path}" fill="${p.color}"/>
+  ${clear?`<rect x="0" y="70" width="64" height="120" fill="#cfe0ea" opacity=".25" clip-path="url(#c${g})"/>`:""}
+  <g clip-path="url(#c${g})">${label}</g>
+  <path d="${path}" fill="url(#${g})"/><path d="${path}" fill="url(#v${g})"/>
+  <g clip-path="url(#c${g})"><rect x="${wide?13:17}" y="30" width="2.6" height="150" fill="#fff" opacity=".42" rx="1.3"/><rect x="${wide?18:21.5}" y="40" width="1" height="130" fill="#fff" opacity=".22"/><rect x="${wide?50:45}" y="50" width="1.4" height="120" fill="#fff" opacity=".12"/></g>
+  <rect x="${fx}" y="0" width="${fw}" height="${foilH}" fill="url(#f${g})"/>
+  ${[3,6,9].map(y=>`<rect x="${fx}" y="${y}" width="${fw}" height=".5" fill="#000" opacity=".25"/>`).join("")}
+  <rect x="${fx}" y="${foilH-2}" width="${fw}" height="2" fill="#000" opacity=".3"/>
+  <path d="${path}" fill="none" stroke="#000" stroke-opacity=".5" stroke-width=".6"/></svg>`;
 }
 const pic=(p,w)=>PHOTOS.includes(p.id)?`<img src="img/${p.id}.jpg" alt="${esc(p.house+" "+p.name)}">`:bottle(p,w);
 
