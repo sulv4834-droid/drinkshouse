@@ -322,7 +322,7 @@ form input,form select,form textarea{width:100%;min-height:46px;border:1px solid
 // Номер WhatsApp для заказов: только цифры с кодом страны, например "971501234567".
 const WHATSAPP = "";
 // Фото товаров: положите файл img/<id>.jpg (например img/c1.jpg) — он заменит рисунок бутылки.
-// Фото и цены — из каталога storedubae.net. Если фото не загрузится, вместо него рисуется бутылка.
+// Фото и цены — из каталога storedubae.net. Сначала грузится оригинал фото, если его нет — средний размер, если и его нет — рисунок бутылки.
 const IMG="https://storedubae.net/_sh/00/";
 const cats=[["all","Все"],["champ","Шампанское"],["wine","Вино"],["rose","Розовое вино"],["cognac","Коньяк"],["whisky","Виски"],["vodka","Водка"],["tequila","Текила"],["gin","Джин"],["rum","Ром"],["liqueur","Ликёр"],["absinthe","Абсент"],["beer","Пиво"],["breezer","Бризер"]];
 const LOOK={champ:["#1f2a1c","champ"],wine:["#4a0b1d","wine"],rose:["#efa9b3","wine"],cognac:["#7c4012","cognac"],whisky:["#98591c","whisky"],vodka:["#dfe6ec","vodka"],tequila:["#e6efec","cognac"],gin:["#3a78b8","square"],rum:["#6f3a10","whisky"],liqueur:["#5a3020","cognac"],absinthe:["#6fa83a","vodka"],beer:["#305a26","beer"],breezer:["#e05a7a","beer"]};
@@ -386,7 +386,7 @@ const RAW=[
 ];
 const EXT={13:"webp",55:"webp",78:"webp",79:"webp",48:"webp",82:"png",88:"png",91:"png",95:"png",96:"png"};
 const HITS=[15,61,55,29,34,37,98,69];
-const P=RAW.map(([n,cat,house,name,vol,price])=>{const h=H[house]||[];const [color,shape]=LOOK[cat];return {id:"p"+n,img:IMG+n+"m."+(EXT[n]||"jpg"),cat,house,name,meta:vol,price,color,shape,year:h[0]||null,story:h[1]||"",taste:"",tag:HITS.includes(n)?"Хит":""}});
+const P=RAW.map(([n,cat,house,name,vol,price])=>{const h=H[house]||[];const [color,shape]=LOOK[cat];return {id:"p"+n,img:IMG+n+"."+(EXT[n]||"jpg"),img2:IMG+n+"m."+(EXT[n]||"jpg"),cat,house,name,meta:vol,price,color,shape,year:h[0]||null,story:h[1]||"",taste:"",tag:HITS.includes(n)?"Хит":""}});
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -446,7 +446,7 @@ function bottle(p,w=64){
   <rect x="${fx}" y="${foilH-2}" width="${fw}" height="2" fill="#000" opacity=".3"/>
   <path d="${path}" fill="none" stroke="#000" stroke-opacity=".5" stroke-width=".6"/></svg>`;
 }
-const pic=(p,w)=>`<img src="${p.img}" alt="${esc(p.house+" "+p.name)}" loading="lazy" onerror="const q=this.parentNode;q.classList.remove('ph');this.outerHTML=this.dataset.fb" data-fb="${esc(bottle(p,w))}">`;
+const pic=(p,w)=>`<img src="${p.img}" alt="${esc(p.house+" "+p.name)}" loading="lazy" onerror="if(!this.dataset.t){this.dataset.t=1;this.src=this.dataset.m}else{const q=this.parentNode;q.classList.remove('ph');this.outerHTML=this.dataset.fb}" data-m="${p.img2}" data-fb="${esc(bottle(p,w))}">`;
 
 // Сцена в шапке
 {
