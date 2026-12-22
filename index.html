@@ -318,6 +318,7 @@ form input,form select,form textarea{width:100%;min-height:46px;border:1px solid
   </div>
 </div>
 
+<script src="catalog.js"></script>
 <script>
 {
 // Номер WhatsApp для заказов: только цифры с кодом страны, например "971501234567".
@@ -369,22 +370,8 @@ const H={
 "Amstel":[1870,"Пивоварня открылась в Амстердаме в 1870 году и названа по реке Амстел."],
 "Budweiser":[1876,"Американский лагер варят с 1876 года, рецепт вдохновлён чешским городом Будейовице."]
 };
-// img, категория, дом, название, объём, цена
-const RAW=[
-[43,"champ","Louis Roederer","Cristal","",2600],[39,"champ","Dom Pérignon","Brut","",2400],[40,"champ","Dom Pérignon","Rosé","",3400],[41,"champ","Krug","Grande Cuvée","",3800],[42,"champ","Krug","Rosé","",4500],[45,"champ","Ruinart","Blanc de Blancs","",1600],[46,"champ","Ruinart","Brut","",1500],[44,"champ","Laurent-Perrier","Brut","",500],[34,"champ","Moët & Chandon","Brut","",450],[35,"champ","Moët & Chandon","Rosé","",650],[36,"champ","Moët & Chandon","Ice Impérial","",650],[37,"champ","Veuve Clicquot","Brut","",500],[38,"champ","Veuve Clicquot","Rosé","",800],[32,"champ","Henkell","Trocken","",200],[33,"champ","Martini","Asti","",200],
-[29,"wine","Bottega","Prosecco","",220],[30,"wine","Martini","Prosecco","",220],[24,"wine","La Grand","Красное","",350],[25,"wine","Shiraz Cabernet","Красное","",150],[26,"wine","Merlot","Красное","",200],[27,"wine","Valpolicella","Красное","",210],[28,"wine","Chablis","Белое","",350],[21,"wine","Chardonnay","Белое","",150],[23,"wine","Pinot Grigio","Белое","",210],[22,"wine","Sauvignon Blanc","Белое","",200],
-[31,"rose","Mateus","Rosé","",150],
-[99,"cognac","Hennessy","X.O","0,7 л",1800],[97,"cognac","Hennessy","V.S.O.P","1 л",550],[98,"cognac","Hennessy","V.S.O.P","0,7 л",500],[95,"cognac","Hennessy","V.S","1 л",420],[96,"cognac","Hennessy","V.S","0,7 л",370],
-[72,"whisky","Chivas Regal","25 Years","1 л",2600],[80,"whisky","The Macallan","18 Years","0,7 л",2300],[71,"whisky","Chivas Regal","21 Years","1 л",1600],[68,"whisky","Johnnie Walker","Blue Label","0,7 л",1350],[70,"whisky","Chivas Regal","18 Years","1 л",650],[67,"whisky","Johnnie Walker","Gold Label","1 л",550],[79,"whisky","The Macallan","Single Malt","0,7 л",550],[66,"whisky","Johnnie Walker","Double Black","1 л",450],[78,"whisky","Glenfiddich","Single Malt","1 л",350],[74,"whisky","Jack Daniel's","Honey","1 л",310],[73,"whisky","Jack Daniel's","Old No.7","1 л",260],[65,"whisky","Johnnie Walker","Black Label","1 л",250],[69,"whisky","Chivas Regal","12 Years","1 л",250],[77,"whisky","Jameson","Irish Whiskey","1 л",250],[76,"whisky","Ballantine's","Finest","1 л",220],[81,"whisky","Jim Beam","Bourbon","1 л",220],[75,"whisky","J&B","Rare","1 л",200],[64,"whisky","Johnnie Walker","Red Label","1 л",170],
-[20,"vodka","Beluga","Noble","1 л",420],[18,"vodka","Belvedere","Pure","",400],[19,"vodka","Cîroc","Original","1 л",400],[17,"vodka","Grey Goose","Original","1 л",360],[16,"vodka","Skyy","Vodka","1 л",240],[15,"vodka","Русский Стандарт","Original","1 л",200],[14,"vodka","Smirnoff","No.21","1 л",160],[13,"vodka","Stolichnaya","Vodka","1 л",150],[12,"vodka","Absolut","Blue","",140],
-[87,"tequila","Don Julio","1942","1 л",2200],[85,"tequila","Patrón","Gold","1 л",550],[86,"tequila","Patrón","Silver","1 л",450],[84,"tequila","Patrón","XO Café","1 л",350],[83,"tequila","Jose Cuervo","Especial","1 л",250],[82,"tequila","El Charro","Tequila","0,7 л",150],
-[90,"gin","Hendrick's","Gin","1 л",310],[89,"gin","Bombay Sapphire","London Dry","1 л",250],[88,"gin","Gordon's","London Dry","1 л",220],
-[94,"rum","Bacardi","Carta Blanca","1 л",220],[93,"rum","Captain Morgan","Black","1 л",210],[92,"rum","Captain Morgan","Gold","1 л",210],
-[48,"liqueur","Baileys","Original","",250],[51,"liqueur","Jägermeister","Herbal","",250],[50,"liqueur","Aperol","Aperitivo","",230],[49,"liqueur","Martini","Bianco","",210],[47,"liqueur","Malibu","Coconut","",200],
-[91,"absinthe","Absinthe","Classic","1 л",280],
-[62,"beer","Hoegaarden","Witbier","24 × 0,33 л",400],[63,"beer","Peroni","Nastro Azzurro","24 × 0,33 л",400],[61,"beer","Corona","Extra","24 × 0,33 л",350],[54,"beer","Amstel","Lager","24 × 0,33 л",330],[55,"beer","Stella Artois","Lager","12 × 0,33 л",330],[56,"beer","Strongbow","Cider","12 × 0,33 л",330],[58,"beer","Carlsberg","Pilsner","24 × 0,5 л",280],[59,"beer","Red Horse","Strong","24 × 0,5 л",270],[60,"beer","Budweiser","Lager","24 × 0,33 л",250],[57,"beer","Heineken","Lager","12 × 0,33 л",240],
-[53,"breezer","Bacardi","Breezer","24 шт.",350],[52,"breezer","Smirnoff","Ice","24 шт.",350]
-];
+// Товары и цены лежат в catalog.js: их же использует бот для проверки заказа.
+const RAW=window.TDH_CATALOG;
 const EXT={13:"webp",55:"webp",78:"webp",79:"webp",48:"webp",82:"png",88:"png",91:"png",95:"png",96:"png"};
 const HITS=[15,61,55,29,34,37,98,69];
 const P=RAW.map(([n,cat,house,name,vol,price])=>{const h=H[house]||[];const [color,shape]=LOOK[cat];return {id:"p"+n,img:IMG+n+"."+(EXT[n]||"jpg"),img2:IMG+n+"m."+(EXT[n]||"jpg"),cat,house,name,meta:vol,price,color,shape,year:h[0]||null,story:h[1]||"",taste:"",tag:HITS.includes(n)?"Хит":""}});
@@ -464,7 +451,7 @@ const pic=(p,w)=>`<img src="${p.img}" alt="${esc(p.house+" "+p.name)}" loading="
 // Пузырьки над шампанским
 {const st=$("stage");for(let i=0;i<14;i++){const b=document.createElement("span");b.className="bub";b.style.left=(48+Math.random()*8)+"%";b.style.animationDelay=(Math.random()*6)+"s";b.style.width=b.style.height=(2+Math.random()*3)+"px";st.append(b)}}
 // История домов
-$("timeline").innerHTML=P.filter(p=>p.year&&p.year<1900).sort((a,b)=>a.year-b.year).map(p=>`<div class="tl"><b>${p.year}</b><span><strong>${esc(p.house)}</strong>. ${esc(p.story.split(". ")[0])}.</span></div>`).join("");
+$("timeline").innerHTML=P.filter((p,i)=>p.year&&p.year<1900&&P.findIndex(x=>x.house==p.house)==i).sort((a,b)=>a.year-b.year).map(p=>`<div class="tl"><b>${p.year}</b><span><strong>${esc(p.house)}</strong>. ${esc(p.story.split(". ")[0].replace(/\.$/,""))}.</span></div>`).join("");
 
 // Состояние
 let cart={},cat="all",q="";
@@ -474,9 +461,12 @@ const save=()=>{for(const k in cart)if(!byId[k]||cart[k]<1)delete cart[k];try{lo
 function renderChips(){$("chips").innerHTML=cats.map(([k,l])=>`<button class="chip" data-cat="${k}" aria-pressed="${k==cat}">${l}</button>`).join("")}
 const qtyCtl=id=>`<div class="qty"><button data-dec="${id}" aria-label="Меньше">−</button><b>${cart[id]}</b><button data-inc="${id}" aria-label="Больше">+</button></div>`;
 const buy=p=>cart[p.id]?qtyCtl(p.id):`<button class="add" data-inc="${p.id}">В корзину</button>`;
+// Поиск: без учёта диакритики, точек и апострофов (Moet = Moët, vsop = V.S.O.P), плюс названия домов по-русски.
+const RU={"Louis Roederer":"луи родерер рёдерер кристалл","Dom Pérignon":"дом периньон","Krug":"круг","Ruinart":"рюинар руинар","Laurent-Perrier":"лоран перье","Moët & Chandon":"моет моэт шандон","Veuve Clicquot":"вдова вев клико","Henkell":"хенкель хенкелл","Martini":"мартини","Bottega":"боттега просекко","Mateus":"матеуш матеус","Hennessy":"хеннесси хеннеси хенесси хенеси","Chivas Regal":"чивас ригал","The Macallan":"макаллан","Johnnie Walker":"джонни уокер","Glenfiddich":"гленфиддик гленфиддих","Jack Daniel's":"джек дэниэлс дениелс","Jameson":"джемесон джеймсон","Ballantine's":"баллантайнс балантайнс","Jim Beam":"джим бим","J&B":"джей би","Beluga":"белуга","Belvedere":"бельведер","Cîroc":"сирок","Grey Goose":"грей гус","Skyy":"скай","Русский Стандарт":"russian standard","Smirnoff":"смирнофф смирнов","Stolichnaya":"столичная","Absolut":"абсолют","Don Julio":"дон хулио","Patrón":"патрон","Jose Cuervo":"хосе куэрво","El Charro":"эль чарро","Hendrick's":"хендрикс","Bombay Sapphire":"бомбей сапфир","Gordon's":"гордонс","Bacardi":"бакарди","Captain Morgan":"капитан морган","Baileys":"бейлис бейлиз","Jägermeister":"егермейстер","Aperol":"апероль","Malibu":"малибу","Absinthe":"абсент","Hoegaarden":"хугарден","Peroni":"перони","Corona":"корона","Amstel":"амстел","Stella Artois":"стелла артуа","Strongbow":"стронгбоу","Carlsberg":"карлсберг","Red Horse":"ред хорс","Budweiser":"будвайзер","Heineken":"хейнекен хайнекен"};
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/-/g," ").replace(/[^a-zа-я0-9 ]/g,"").replace(/ +/g," ").trim();
 function renderGrid(){
-  const t=q.trim().toLowerCase();
-  const list=P.filter(p=>(cat=="all"||p.cat==cat)&&(!t||[p.house,p.name,p.meta,p.taste,cats.find(c=>c[0]==p.cat)[1]].join(" ").toLowerCase().includes(t)));
+  const t=norm(q).split(" ").filter(Boolean);
+  const list=P.filter(p=>(cat=="all"||p.cat==cat)&&(t.length||!q.trim())&&(s=>t.every(x=>s.includes(x)))(norm([p.house,p.name,p.meta,p.taste,cats.find(c=>c[0]==p.cat)[1],RU[p.house]||""].join(" "))));
   $("grid").innerHTML=list.length?list.map(p=>`<article class="card" data-open="${p.id}" tabindex="0" aria-label="${esc(p.house+" "+p.name)}"><div class="pic ph">${p.year?`<span class="year">с ${p.year}</span>`:""}${p.tag?`<span class="tag">${p.tag}</span>`:""}${pic(p)}</div><div class="house">${esc(p.house)}${p.meta?" · "+esc(p.meta):""}</div><h3>${esc(p.name)}</h3><div class="row"><span class="price">${p.price} <small>AED</small></span>${buy(p)}</div></article>`).join(""):`<div class="empty">Ничего не нашлось. Попробуйте другое слово.</div>`;
 }
 let openId=null;
@@ -526,6 +516,8 @@ function check(){
   const m=$("msg");m.className="msg err";
   if(!Object.keys(cart).length){m.textContent="Корзина пуста.";return false}
   for(const [id,l] of [["fName","имя"],["fPhone","телефон"],["fAddr","адрес"]])if(!$(id).value.trim()){m.textContent="Укажите "+l+".";$(id).focus();return false}
+  const ph=$("fPhone").value,pd=ph.replace(/\D/g,"");
+  if(!/^[+\d\s().-]+$/.test(ph.trim())||pd.length<7||pd.length>15){m.textContent="Проверьте телефон: нужны только цифры, например +971 50 123 45 67.";$("fPhone").focus();return false}
   if(!$("fAge").checked){m.textContent="Подтвердите, что вам исполнился 21 год.";return false}
   m.className="msg";m.textContent="";return true;
 }
@@ -541,7 +533,7 @@ if(TG){
 async function sendToBot(){
   const b=$("send");b.disabled=true;b.textContent="Отправляем…";
   try{
-    const items=Object.entries(cart).map(([k,n])=>({name:byId[k].house+" "+byId[k].name+(byId[k].meta?" ("+byId[k].meta+")":""),qty:n,price:byId[k].price}));
+    const items=Object.entries(cart).map(([k,n])=>({id:k,name:byId[k].house+" "+byId[k].name+(byId[k].meta?" ("+byId[k].meta+")":""),qty:n,price:byId[k].price}));
     const r=await fetch(API.replace(/\/$/,"")+"/order",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({initData:TG.initData,items,name:$("fName").value,phone:$("fPhone").value,address:$("fAddr").value,pay:$("fPay").value,note:$("fNote").value})});
     const d=await r.json();
     if(!d.ok)throw new Error(d.error||"Ошибка");

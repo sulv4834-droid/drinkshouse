@@ -99,16 +99,50 @@ const adminButtons = (id) => ({
 const cors = { "access-control-allow-origin": "*", "access-control-allow-methods": "POST, OPTIONS", "access-control-allow-headers": "content-type" };
 const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "content-type": "application/json", ...cors } });
 
+// Каталог сайта: id товара -> название и цена.
+async function loadCatalog() {
+  const r = await fetch(SHOP + "catalog.js", { cf: { cacheTtl: 60 } });
+  if (!r.ok) throw new Error("catalog " + r.status);
+  const t = await r.text();
+  const rows = JSON.parse(t.slice(t.indexOf("["), t.lastIndexOf("]") + 1));
+  return new Map(rows.map(([n, , house, name, vol, price]) => ["p" + n, { name: `${house} ${name}${vol ? ` (${vol})` : ""}`, price }]));
+}
+
+// Номер заказа: день и месяц по Дубаю + 4 случайных знака, например 2312-K7QF.
+// Не счётчик: KV не умеет считать без гонок, и два заказа подряд получали один номер.
+async function newId(env) {
+  const abc = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+  const d = new Date(Date.now() + 4 * 3600e3).toISOString();
+  for (;;) {
+    const tail = [...crypto.getRandomValues(new Uint32Array(4))].map((x) => abc[x % abc.length]).join("");
+    const id = d.slice(8, 10) + d.slice(5, 7) + "-" + tail;
+    if (!(await env.DB.get(`order:${id}`))) return id;
+  }
+}
+
 async function newOrder(req, env) {
   const b = await req.json().catch(() => null);
   if (!b) return json({ ok: false, error: "bad request" }, 400);
   const user = await checkInitData(b.initData || "", env.BOT_TOKEN);
   if (!user) return json({ ok: false, error: "Откройте магазин из Telegram-бота" }, 403);
-  const items = (b.items || []).filter((i) => i && i.qty > 0).slice(0, 60).map((i) => ({ name: String(i.name).slice(0, 80), qty: Math.min(99, i.qty | 0), price: Math.max(0, Number(i.price) || 0) }));
-  if (!items.length) return json({ ok: false, error: "Корзина пуста" }, 400);
+  const admin = await env.DB.get("admin");
+  if (!admin) return json({ ok: false, error: "Магазин пока не принимает заказы" }, 503);
+  // Названия и цены берём из каталога сайта, а не из запроса: так их нельзя подделать.
+  const catalog = await loadCatalog().catch(() => null);
+  if (!catalog) return json({ ok: false, error: "Каталог временно недоступен" }, 503);
+  const wanted = (Array.isArray(b.items) ? b.items : []).filter((i) => i && i.qty > 0).slice(0, 100);
+  if (!wanted.length) return json({ ok: false, error: "Корзина пуста" }, 400);
+  const items = [];
+  for (const i of wanted) {
+    const p = catalog.get(String(i.id)), qty = Math.floor(Number(i.qty));
+    if (!p || p.price !== Number(i.price)) return json({ ok: false, error: "Каталог обновился, откройте магазин заново" }, 409);
+    if (!(qty >= 1 && qty <= 99)) return json({ ok: false, error: "Не больше 99 штук одного товара" }, 400);
+    items.push({ name: p.name, qty, price: p.price });
+  }
   for (const f of ["name", "phone", "address"]) if (!String(b[f] || "").trim()) return json({ ok: false, error: "Заполните все поля" }, 400);
-  const id = Number((await env.DB.get("seq")) || 1000) + 1;
-  await env.DB.put("seq", String(id));
+  const digits = String(b.phone).replace(/\D/g, "");
+  if (!/^[+\d\s().-]+$/.test(String(b.phone).trim()) || digits.length < 7 || digits.length > 15) return json({ ok: false, error: "Проверьте номер телефона" }, 400);
+  const id = await newId(env);
   const o = {
     id, status: "new", items, total: items.reduce((s, i) => s + i.price * i.qty, 0),
     name: String(b.name).slice(0, 80), phone: String(b.phone).slice(0, 40), address: String(b.address).slice(0, 300),
@@ -116,12 +150,16 @@ async function newOrder(req, env) {
     user: user.id, username: user.username || "", at: Date.now(),
   };
   await env.DB.put(`order:${id}`, JSON.stringify(o));
+  // Сначала заказ получает владелец. Если не дошло, клиенту не говорим «принят».
+  const sent = await tg(env, "sendMessage", { chat_id: admin, parse_mode: "HTML", text: "🔔 Новый заказ\n\n" + orderText(o, true), reply_markup: adminButtons(id) }).catch(() => null);
+  if (!sent || !sent.ok) {
+    await env.DB.delete(`order:${id}`);
+    return json({ ok: false, error: "Не получилось передать заказ менеджеру" }, 502);
+  }
   const mine = JSON.parse((await env.DB.get(`user:${user.id}`)) || "[]");
   mine.unshift(id);
   await env.DB.put(`user:${user.id}`, JSON.stringify(mine.slice(0, 20)));
-  await tg(env, "sendMessage", { chat_id: user.id, parse_mode: "HTML", text: `Спасибо! Ваш заказ принят.\n\n${orderText(o, false)}\n\nМенеджер скоро свяжется с вами для подтверждения.` });
-  const admin = await env.DB.get("admin");
-  if (admin) await tg(env, "sendMessage", { chat_id: admin, parse_mode: "HTML", text: "🔔 Новый заказ\n\n" + orderText(o, true), reply_markup: adminButtons(id) });
+  await tg(env, "sendMessage", { chat_id: user.id, parse_mode: "HTML", text: `Спасибо! Ваш заказ принят.\n\n${orderText(o, false)}\n\nМенеджер скоро свяжется с вами для подтверждения.` }).catch(() => null);
   return json({ ok: true, id });
 }
 
